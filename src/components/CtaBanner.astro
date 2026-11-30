@@ -1,0 +1,127 @@
+---
+import Icon from './Icon.astro';
+import { site } from '@/data/site';
+
+interface Props {
+  title?: string;
+  text?: string;
+}
+
+const {
+  title = 'Come and see NWIS for yourself',
+  text = `Admissions for ${site.admissionsYear} are open. Book a tour, meet our team and see why families from more than 50 nationalities choose New World.`,
+} = Astro.props;
+---
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="cta" data-reveal>
+      <div class="cta__text">
+        <p class="eyebrow">Admissions open</p>
+        <h2>{title}</h2>
+        <p>{text}</p>
+      </div>
+      <div class="cta__actions">
+        <a href="/admissions/" class="btn btn--gold">Start your application <Icon name="arrow-right" /></a>
+        <a href="/contact/#visit" class="btn btn--outline-light">Book a school visit</a>
+        <a href={site.phoneHref} class="cta__phone"><Icon name="phone" size={18} /> Or call {site.phone}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    position: relative;
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+    padding: clamp(2rem, 5vw, 4rem);
+    border-radius: var(--radius-xl);
+    background: linear-gradient(120deg, var(--blue-900) 0%, var(--blue-700) 70%, var(--blue-600) 100%);
+    color: rgb(255 255 255 / 0.85);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .cta::before,
+  .cta::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    border: 1px solid rgb(255 255 255 / 0.12);
+  }
+
+  .cta::before {
+    width: 520px;
+    height: 520px;
+    right: -160px;
+    top: -260px;
+  }
+
+  .cta::after {
+    width: 360px;
+    height: 360px;
+    right: -80px;
+    top: -180px;
+    background: radial-gradient(circle, rgb(255 204 0 / 0.16), transparent 70%);
+  }
+
+  @media (min-width: 900px) {
+    .cta {
+      grid-template-columns: 1.3fr 1fr;
+    }
+  }
+
+  .cta h2 {
+    color: var(--white);
+  }
+
+  .cta .eyebrow {
+    color: var(--gold-400);
+  }
+
+  .cta__text p:last-child {
+    margin: 0;
+    max-width: 52ch;
+  }
+
+  .cta__actions {
+    display: grid;
+    gap: 0.75rem;
+    justify-items: stretch;
+  }
+
+  @media (min-width: 900px) {
+    .cta__actions {
+      justify-items: end;
+    }
+
+    .cta__actions .btn {
+      min-width: 280px;
+    }
+  }
+
+  .cta__phone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+    color: rgb(255 255 255 / 0.85);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  @media (min-width: 900px) {
+    .cta__phone {
+      min-width: 280px;
+    }
+  }
+
+  .cta__phone:hover {
+    color: var(--white);
+  }
+</style>

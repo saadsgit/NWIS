@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import emblem from '@/assets/brand/emblem.png';
+import wordmark from '@/assets/brand/wordmark.png';
+import wordmarkWhite from '@/assets/brand/wordmark-white.png';
+
+interface Props {
+  variant?: 'default' | 'light';
+  class?: string;
+}
+
+const { variant = 'default', class: className } = Astro.props;
+---
+
+<a href="/" class:list={['logo', `logo--${variant}`, className]} aria-label="New World International School, home">
+  <span class="logo__emblem">
+    <Image src={emblem} alt="" width={120} height={119} loading="eager" />
+  </span>
+  <Image
+    class="logo__wordmark"
+    src={variant === 'light' ? wordmarkWhite : wordmark}
+    alt=""
+    width={430}
+    height={72}
+    loading="eager"
+  />
+</a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    flex: none;
+  }
+
+  .logo__emblem {
+    display: grid;
+    place-items: center;
+    width: var(--logo-emblem, 58px);
+    aspect-ratio: 1;
+    flex: none;
+  }
+
+  .logo__emblem img {
+    width: 100%;
+    height: auto;
+  }
+
+  .logo--light .logo__emblem {
+    padding: 4px;
+    border-radius: 50%;
+    background: var(--white);
+    box-shadow: 0 0 0 4px rgb(255 255 255 / 0.12);
+  }
+
+  .logo__wordmark {
+    width: var(--logo-wordmark, 215px);
+    height: auto;
+  }
+</style>

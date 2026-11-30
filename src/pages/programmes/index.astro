@@ -1,0 +1,206 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Icon from '@/components/Icon.astro';
+import CtaBanner from '@/components/CtaBanner.astro';
+import { programmes } from '@/data/programmes';
+import hero from '@/assets/photos/primary-abacus.jpg';
+
+const pathway = [
+  { stage: 'Kindergarten', detail: 'KG 1 – KG 3', note: 'Play-based British early years' },
+  { stage: 'Primary', detail: 'Cambridge Primary', note: 'Primary Checkpoint in Grade 6' },
+  { stage: 'Middle', detail: 'Ages 11 – 14', note: 'Secondary Checkpoint in Grade 7/8' },
+  { stage: 'High School', detail: 'IGCSE, AS & A Level', note: 'Plus High School Diploma' },
+];
+---
+
+<BaseLayout title="Our Programmes" description="Kindergarten, Primary, Middle and High School programmes at New World International School, following the British curriculum and the Cambridge Pathway.">
+  <PageHero
+    title="Our Programmes"
+    eyebrow="Academics"
+    lead="A British curriculum on the Cambridge Pathway, with each stage building seamlessly on the one before."
+    image={hero}
+    imageAlt="A primary student smiling beside a colourful abacus"
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow">The Cambridge Pathway</p>
+        <h2>One clear journey, four stages</h2>
+        <p class="lead">
+          Learners can join at any stage. Each one builds on the learner’s development from the previous stage or from
+          other educational systems.
+        </p>
+      </div>
+
+      <ol class="pathway">
+        {
+          pathway.map((p, i) => (
+            <li data-reveal style={`--delay: ${i * 90}ms`}>
+              <span class="pathway__dot">{i + 1}</span>
+              <strong>{p.stage}</strong>
+              <span class="pathway__detail">{p.detail}</span>
+              <span class="pathway__note">{p.note}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container stack" style="--stack: 1.5rem">
+      {
+        programmes.map((p, i) => (
+          <article class:list={['prog', { 'prog--reverse': i % 2 === 1 }]} data-reveal>
+            <div class="prog__media media media--zoom">
+              <Image src={p.card} alt="" widths={[400, 560]} sizes="(min-width: 900px) 40vw, 92vw" />
+            </div>
+            <div class="prog__body">
+              <span class="tag">{p.stage}</span>
+              <h2>{p.title}</h2>
+              <p>{p.summary}</p>
+              <ul class="check-list">
+                {p.highlights.slice(0, 3).map((h) => (
+                  <li>{h.title}</li>
+                ))}
+              </ul>
+              <a href={`/programmes/${p.slug}/`} class="btn btn--primary">
+                Explore {p.title} <Icon name="arrow-right" />
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid grid-2">
+      <a href="/external-exams/" class="card" data-reveal>
+        <span class="icon-badge"><Icon name="clipboard-check" /></span>
+        <h3>External examinations</h3>
+        <p>Cambridge Checkpoint, IGCSE, AS & A Level: what students take, when, and how we prepare them.</p>
+        <span class="link-arrow" style="margin-top: 1rem">View exam guide <Icon name="arrow-right" /></span>
+      </a>
+      <a href="/teaching-learning/" class="card" data-reveal style="--delay: 100ms">
+        <span class="icon-badge"><Icon name="monitor-smartphone" /></span>
+        <h3>Teaching & learning</h3>
+        <p>Smart classrooms, 21st-century skills and a safe, supportive learning environment.</p>
+        <span class="link-arrow" style="margin-top: 1rem">How we teach <Icon name="arrow-right" /></span>
+      </a>
+    </div>
+  </section>
+
+  <CtaBanner />
+</BaseLayout>
+
+<style>
+  .pathway {
+    position: relative;
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    list-style: none;
+  }
+
+  @media (min-width: 960px) {
+    .pathway::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: 12%;
+      right: 12%;
+      height: 2px;
+      background: repeating-linear-gradient(90deg, var(--blue-200) 0 8px, transparent 8px 14px);
+    }
+  }
+
+  .pathway li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .pathway__dot {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 1rem;
+    border: 6px solid var(--white);
+    border-radius: 50%;
+    background: var(--blue-700);
+    color: var(--white);
+    font-weight: 800;
+    box-shadow: 0 0 0 2px var(--blue-200);
+  }
+
+  .pathway li:last-child .pathway__dot {
+    background: var(--gold-500);
+    color: var(--blue-950);
+  }
+
+  .pathway strong {
+    color: var(--blue-900);
+    font-size: 1.15rem;
+  }
+
+  .pathway__detail {
+    margin-top: 0.2rem;
+    font-weight: 600;
+    color: var(--blue-700);
+    font-size: var(--fs-sm);
+  }
+
+  .pathway__note {
+    margin-top: 0.15rem;
+    color: var(--muted);
+    font-size: var(--fs-sm);
+  }
+
+  .prog {
+    display: grid;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: center;
+    padding: clamp(1rem, 2vw, 1.25rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    background: var(--white);
+  }
+
+  @media (min-width: 900px) {
+    .prog {
+      grid-template-columns: 0.9fr 1.1fr;
+    }
+
+    .prog--reverse .prog__media {
+      order: 2;
+    }
+  }
+
+  .prog__media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .prog__body {
+    padding: clamp(0.5rem, 2vw, 1.5rem);
+  }
+
+  .prog__body h2 {
+    margin: 0.75rem 0 0.5rem;
+  }
+
+  .prog__body > p {
+    color: var(--ink-soft);
+    font-size: var(--fs-lg);
+  }
+
+  .prog__body .check-list {
+    margin: 1.25rem 0 1.75rem;
+  }
+</style>

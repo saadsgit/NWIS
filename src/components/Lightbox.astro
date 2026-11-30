@@ -1,0 +1,109 @@
+---
+// One shared lightbox per page. Open it with <a href="full.jpg" data-lightbox="group" data-caption="...">.
+import Icon from './Icon.astro';
+---
+
+<dialog class="lightbox" data-lightbox-dialog aria-label="Image viewer">
+  <figure>
+    <img alt="" />
+    <figcaption></figcaption>
+  </figure>
+  <button class="lightbox__btn lightbox__close" type="button" data-lightbox-close aria-label="Close">
+    <Icon name="x" />
+  </button>
+  <button class="lightbox__btn lightbox__prev" type="button" data-lightbox-prev aria-label="Previous image">
+    <Icon name="chevron-left" />
+  </button>
+  <button class="lightbox__btn lightbox__next" type="button" data-lightbox-next aria-label="Next image">
+    <Icon name="chevron-right" />
+  </button>
+</dialog>
+
+<style>
+  .lightbox {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    padding: clamp(1rem, 4vw, 3rem);
+    border: 0;
+    background: rgb(5 10 61 / 0.94);
+    color: var(--white);
+  }
+
+  .lightbox[open] {
+    display: grid;
+    place-items: center;
+  }
+
+  .lightbox::backdrop {
+    background: transparent;
+  }
+
+  .lightbox figure {
+    margin: 0;
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+  }
+
+  .lightbox img {
+    max-width: min(1100px, 86vw);
+    max-height: 78dvh;
+    width: auto;
+    height: auto;
+    border-radius: var(--radius);
+    box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.6);
+  }
+
+  .lightbox figcaption {
+    max-width: 70ch;
+    text-align: center;
+    font-weight: 600;
+    color: rgb(255 255 255 / 0.85);
+  }
+
+  .lightbox__btn {
+    position: fixed;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border: 1px solid rgb(255 255 255 / 0.2);
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.08);
+    color: var(--white);
+    transition: background-color 0.2s;
+  }
+
+  .lightbox__btn:hover {
+    background: rgb(255 255 255 / 0.2);
+  }
+
+  .lightbox__close {
+    top: 1.25rem;
+    right: 1.25rem;
+  }
+
+  .lightbox__prev {
+    left: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .lightbox__next {
+    right: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  @media (max-width: 640px) {
+    .lightbox__prev,
+    .lightbox__next {
+      top: auto;
+      bottom: 1.25rem;
+      transform: none;
+    }
+  }
+</style>

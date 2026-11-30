@@ -1,0 +1,274 @@
+---
+import Email from './Email.astro';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { site } from '@/data/site';
+
+const year = new Date().getFullYear();
+
+const columns = [
+  {
+    title: 'Academics',
+    links: [
+      { label: 'Kindergarten', href: '/programmes/kindergarten/' },
+      { label: 'Primary School', href: '/programmes/primary/' },
+      { label: 'Middle School', href: '/programmes/middle/' },
+      { label: 'High School', href: '/programmes/high/' },
+      { label: 'External Exams', href: '/external-exams/' },
+      { label: 'Teaching & Learning', href: '/teaching-learning/' },
+    ],
+  },
+  {
+    title: 'Our School',
+    links: [
+      { label: 'About NWIS', href: '/about/' },
+      { label: 'Leadership', href: '/leadership/' },
+      { label: 'Graduate Profile', href: '/graduate-profile/' },
+      { label: 'Campus', href: '/campus/' },
+      { label: 'Accolades', href: '/accolades/' },
+      { label: 'Gallery', href: '/gallery/' },
+    ],
+  },
+  {
+    title: 'Families',
+    links: [
+      { label: 'Admissions', href: '/admissions/' },
+      { label: 'Uniform', href: '/admissions/uniform/' },
+      { label: 'Students', href: '/students/' },
+      { label: 'Parents', href: '/parents/' },
+      { label: 'Alumni', href: '/alumni/' },
+      { label: 'Careers at NWIS', href: `mailto:${site.careersEmail}` },
+    ],
+  },
+];
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <Logo variant="light" />
+        <p>{`A British-curriculum international school in Al Khobar, educating children from Kindergarten to A Level since ${site.founded}.`}</p>
+        <ul class="site-footer__social" aria-label="Social media">
+          <li>
+            <a href={site.social.facebook} target="_blank" rel="noopener" aria-label="Facebook">
+              <Icon name="facebook" size={18} />
+            </a>
+          </li>
+          <li>
+            <a href={site.social.instagram} target="_blank" rel="noopener" aria-label="Instagram">
+              <Icon name="instagram" size={18} />
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      {
+        columns.map((col) => (
+          <div class="site-footer__col">
+            <h2>{col.title}</h2>
+            <ul>
+              {col.links.map((l) => (
+                <li>
+                  <a href={l.href}>{l.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+
+      <div class="site-footer__col site-footer__contact">
+        <h2>Visit us</h2>
+        <address>
+          <a href={site.address.mapsLink} target="_blank" rel="noopener">
+            <Icon name="map-pin" size={18} />
+            <span>{site.address.lines.map((l) => <span class="line">{l}</span>)}</span>
+          </a>
+          <a href={site.phoneHref}><Icon name="phone" size={18} /> {site.phone}</a>
+          <a href={`mailto:${site.email}`}><Icon name="mail" size={18} /> <span><Email address={site.email} /></span></a>
+        </address>
+        <a href={site.lmsUrl} class="btn btn--outline-light btn--sm" target="_blank" rel="noopener">
+          <Icon name="laptop" /> Student LMS
+        </a>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p>© {year} New World International School. All rights reserved.</p>
+      <p>Licensed by the Ministry of Education, licence no. {site.licence} · Accredited by Cognia</p>
+    </div>
+  </div>
+</footer>
+
+<a href="#top" class="to-top" aria-label="Back to top" data-to-top>
+  <Icon name="arrow-up" size={20} />
+</a>
+
+<style>
+  .site-footer {
+    position: relative;
+    padding-top: clamp(3.5rem, 6vw, 5.5rem);
+    background: var(--blue-950);
+    color: rgb(255 255 255 / 0.7);
+    font-size: var(--fs-sm);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .site-footer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(50rem 26rem at 100% 0%, rgb(13 25 163 / 0.55), transparent 65%);
+  }
+
+  .site-footer__grid {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  }
+
+  @media (min-width: 1024px) {
+    .site-footer__grid {
+      grid-template-columns: 1.6fr 1fr 1fr 1fr 1.4fr;
+    }
+  }
+
+  .site-footer__brand {
+    grid-column: 1 / -1;
+    max-width: 380px;
+    --logo-emblem: 56px;
+    --logo-wordmark: 205px;
+  }
+
+  @media (min-width: 1024px) {
+    .site-footer__brand {
+      grid-column: auto;
+    }
+  }
+
+  .site-footer__brand p {
+    margin: 1.25rem 0;
+    line-height: 1.7;
+  }
+
+  .site-footer__social {
+    display: flex;
+    gap: 0.6rem;
+    list-style: none;
+  }
+
+  .site-footer__social a {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgb(255 255 255 / 0.18);
+    border-radius: 50%;
+    color: var(--white);
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+
+  .site-footer__social a:hover {
+    background: var(--blue-700);
+    border-color: var(--blue-700);
+  }
+
+  .site-footer h2 {
+    margin-bottom: 1.1rem;
+    font-family: var(--font-sans);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-400);
+  }
+
+  .site-footer__col ul {
+    display: grid;
+    gap: 0.65rem;
+    list-style: none;
+  }
+
+  .site-footer a {
+    color: rgb(255 255 255 / 0.78);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .site-footer a:hover {
+    color: var(--white);
+  }
+
+  .site-footer address {
+    display: grid;
+    gap: 0.85rem;
+    margin-bottom: 1.4rem;
+    font-style: normal;
+  }
+
+  .site-footer address a {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    word-break: break-word;
+  }
+
+  .site-footer address :global(svg) {
+    flex: none;
+    margin-top: 0.2rem;
+    color: var(--blue-300);
+  }
+
+  .line {
+    display: block;
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding-block: 1.5rem;
+    border-top: 1px solid rgb(255 255 255 / 0.1);
+    font-size: var(--fs-xs);
+    color: rgb(255 255 255 / 0.55);
+  }
+
+  .site-footer__bottom p {
+    margin: 0;
+  }
+
+  .to-top {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--blue-700);
+    color: var(--white);
+    box-shadow: var(--shadow);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity 0.3s, transform 0.3s var(--ease), visibility 0.3s, background-color 0.2s;
+  }
+
+  .to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .to-top:hover {
+    background: var(--blue-600);
+    color: var(--white);
+  }
+</style>

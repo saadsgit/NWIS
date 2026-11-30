@@ -1,0 +1,254 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Icon from '@/components/Icon.astro';
+import CtaBanner from '@/components/CtaBanner.astro';
+import Accreditations from '@/components/Accreditations.astro';
+import { site } from '@/data/site';
+import hero from '@/assets/photos/classroom-girls.jpg';
+import photoA from '@/assets/photos/mun-speaker.jpg';
+import photoB from '@/assets/photos/kg-library.jpg';
+
+const aims = [
+  'Lead students to academic excellence through a well-aligned curriculum and experienced faculty.',
+  'Foster mutual respect and understanding so students thrive in a multicultural environment.',
+  'Provide a safe, secure and positive environment for the students entrusted to our care.',
+  'Develop each child’s initiative, self-confidence and responsibility.',
+  'Ensure that every child matters and develops the successful learning needed for the next stage of education.',
+];
+
+const facts = [
+  { icon: 'badge-check', title: 'Accredited by Cognia', text: 'Rigorous international quality standards, reviewed continuously.' },
+  { icon: 'book-open', title: 'British curriculum', text: 'Aligned with Cambridge Checkpoints and tailored to our community in Saudi Arabia.' },
+  { icon: 'graduation-cap', title: 'IGCSE, AS & A Level', text: 'Plus High School Diploma courses and examinations.' },
+  { icon: 'globe', title: '50+ nationalities', text: 'Students and staff working together in a truly global environment.' },
+  { icon: 'building-2', title: 'Custom-built campus', text: 'Separate Kindergarten, Boys and Girls sections, each with its own entrance and play areas.' },
+  { icon: 'laptop', title: 'NWIS EdConnect', text: 'Our own Learning Management System for learning anytime, anywhere.' },
+];
+---
+
+<BaseLayout title="About Us" description="Learn about New World International School in Al Khobar: our British curriculum, Cognia accreditation, vision, mission and aims.">
+  <PageHero
+    title="About NWIS"
+    eyebrow="Our story"
+    lead="A dynamic international school in Al Khobar offering a complete educational pathway, from Kindergarten to Secondary School."
+    image={hero}
+    imageAlt="Girls working at their desks in a bright NWIS classroom"
+  />
+
+  <section class="section">
+    <div class="container split split--wide-text">
+      <div class="prose" data-reveal>
+        <p class="eyebrow">Who we are</p>
+        <h2>Innovative, forward-thinking and centred on every child</h2>
+        <p class="lead">
+          New World International School is licensed by the Ministry of Education in Riyadh (licence no. {site.licence}).
+          We follow the British Curriculum, tailored for our community in Saudi Arabia and aligned with Cambridge
+          Checkpoints, and prepare students for IGCSE and A Level examinations as well as High School Diploma courses.
+        </p>
+        <p>
+          Accredited by Cognia under its rigorous framework, we make sure the highest quality standards are met, and we
+          constantly strive for new heights of excellence. The school celebrates top academic results in the region,
+          with students and staff of more than 50 nationalities working together to create a truly global environment.
+        </p>
+        <p>
+          We embrace new ideas, new teaching methods and new tools for learning, keeping our school at the forefront of
+          educational best practice. Children are central to the learning process and share in our high expectations,
+          both academically and socially, as we develop lifelong learners and dynamic global citizens of the 21st century.
+        </p>
+        <p>
+          Our outstanding teaching and support staff set each child on a journey to realise their full potential.
+          Support from parents is key to our success, and we work hard to build open communication and partnerships
+          that last throughout your child’s time at NWIS.
+        </p>
+      </div>
+      <div class="about-photos" data-reveal style="--delay: 120ms">
+        <div class="media about-photos__a">
+          <Image src={photoA} alt="An NWIS student speaking at the NWIS Model United Nations conference" widths={[400, 548]} sizes="(min-width: 900px) 30vw, 70vw" />
+        </div>
+        <div class="media about-photos__b">
+          <Image src={photoB} alt="Kindergarten children reading in the school library" widths={[400, 560]} sizes="(min-width: 900px) 24vw, 60vw" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container">
+      <div class="vm">
+        <article class="vm__card vm__card--vision" data-reveal>
+          <span class="vm__icon"><Icon name="lightbulb" size={28} /></span>
+          <p class="eyebrow">Our vision</p>
+          <p class="vm__text">
+            To seek and provide a stimulating and enriching education to every child, and to inculcate a sense of worth and
+            achievement through teamwork.
+          </p>
+        </article>
+        <article class="vm__card vm__card--mission" data-reveal style="--delay: 100ms">
+          <span class="vm__icon"><Icon name="target" size={28} /></span>
+          <p class="eyebrow">Our mission</p>
+          <p class="vm__text">To provide quality education that takes our students towards a brighter future.</p>
+        </article>
+      </div>
+
+      <div class="aims">
+        <div class="section-head" style="margin-bottom: 0">
+          <p class="eyebrow">Our aims</p>
+          <h2>What we work towards, every day</h2>
+        </div>
+        <ol class="aims__list">
+          {
+            aims.map((aim, i) => (
+              <li data-reveal style={`--delay: ${i * 70}ms`}>
+                <span>{String(i + 1).padStart(2, '0')}</span>
+                <p>{aim}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow">At a glance</p>
+        <h2>What sets NWIS apart</h2>
+      </div>
+      <div class="grid grid-3">
+        {
+          facts.map((f, i) => (
+            <div class="card card--hover" data-reveal style={`--delay: ${(i % 3) * 80}ms`}>
+              <span class="icon-badge">
+                <Icon name={f.icon} />
+              </span>
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="btn-row" style="justify-content: center; margin-top: 2.5rem">
+        <a href="/campus/" class="btn btn--primary">Explore our campus <Icon name="arrow-right" /></a>
+        <a href="/leadership/" class="btn btn--outline">Meet our leadership</a>
+      </div>
+    </div>
+  </section>
+
+  <Accreditations />
+  <CtaBanner />
+</BaseLayout>
+
+<style>
+  .about-photos {
+    position: relative;
+    padding: 0 0 4rem 3rem;
+  }
+
+  .about-photos__a {
+    aspect-ratio: 4 / 3;
+    box-shadow: var(--shadow);
+  }
+
+  .about-photos__b {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 55%;
+    aspect-ratio: 4 / 3;
+    border: 6px solid var(--white);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .vm {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    margin-bottom: clamp(3.5rem, 6vw, 5rem);
+  }
+
+  .vm__card {
+    position: relative;
+    padding: clamp(2rem, 4vw, 3rem);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+  }
+
+  .vm__card--vision {
+    background: var(--blue-900);
+    color: var(--white);
+  }
+
+  .vm__card--vision .eyebrow {
+    color: var(--gold-400);
+  }
+
+  .vm__card--mission {
+    background: var(--blue-700);
+    color: var(--white);
+  }
+
+  .vm__card--mission .eyebrow {
+    color: var(--gold-400);
+  }
+
+  .vm__icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 1.5rem;
+    border-radius: 16px;
+    background: rgb(255 255 255 / 0.12);
+    color: var(--gold-400);
+  }
+
+  .vm__text {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--fs-xl);
+    line-height: 1.4;
+  }
+
+  .aims {
+    display: grid;
+    gap: 2rem;
+  }
+
+  @media (min-width: 960px) {
+    .aims {
+      grid-template-columns: 0.8fr 1.2fr;
+      align-items: start;
+    }
+  }
+
+  .aims__list {
+    display: grid;
+    gap: 0.75rem;
+    list-style: none;
+  }
+
+  .aims__list li {
+    display: flex;
+    gap: 1.25rem;
+    align-items: baseline;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+  }
+
+  .aims__list span {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--blue-700);
+  }
+
+  .aims__list p {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+</style>
