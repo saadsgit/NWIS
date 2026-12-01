@@ -1,0 +1,184 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Icon from '@/components/Icon.astro';
+import CtaBanner from '@/components/CtaBanner.astro';
+import { galleryAlbums, galleryYears } from '@/data/gallery';
+import { site } from '@/data/site';
+import hero from '@/assets/photos/kg-playground.jpg';
+
+const latestYear = galleryYears[0];
+const formatYear = (y: string) => y.replace('-', '–');
+---
+
+<BaseLayout title="Gallery" description="Photo albums from events at New World International School: Sports Day, National Day, graduations, theme days and more.">
+  <PageHero
+    title="Gallery"
+    eyebrow="School life"
+    lead="Sports days, celebrations, field trips and graduations: a flavour of our busy school year."
+    image={hero}
+    imageAlt="Kindergarten children on the outdoor playground"
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="gallery-bar">
+        <div class="chips" data-filter="albums" role="group" aria-label="Filter albums by school year">
+          <button type="button" class="chip" data-filter-value="all" aria-pressed="false">All years</button>
+          {
+            galleryYears.map((y) => (
+              <button type="button" class="chip" data-filter-value={y} aria-pressed={y === latestYear ? 'true' : 'false'}>
+                {formatYear(y)}
+              </button>
+            ))
+          }
+        </div>
+        <p class="gallery-bar__count" aria-live="polite">
+          <strong data-filter-count="albums">{galleryAlbums.length}</strong> albums
+        </p>
+      </div>
+
+      <ul class="albums" id="albums">
+        {
+          galleryAlbums.map((a) => (
+            <li data-filter-item={a.year}>
+              <a href={site.legacyGalleryAlbum(a.id)} target="_blank" rel="noopener" class="album">
+                <div class="album__media">
+                  <Image src={a.cover} alt="" widths={[360, 560]} sizes="(min-width: 1100px) 290px, (min-width: 640px) 45vw, 92vw" />
+                </div>
+                <div class="album__body">
+                  <strong>{a.title}</strong>
+                  <span>{formatYear(a.year)}</span>
+                </div>
+                <span class="album__open" aria-hidden="true">
+                  <Icon name="arrow-up-right" size={18} />
+                </span>
+                <span class="sr-only">(opens the full album in a new tab)</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="gallery-note">
+        <Icon name="sparkles" size={18} />
+        <span>Follow <a href={site.social.instagram} target="_blank" rel="noopener">@nwis.official on Instagram</a> for the latest photos.</span>
+      </p>
+    </div>
+  </section>
+
+  <CtaBanner />
+</BaseLayout>
+
+<style>
+  .gallery-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .gallery-bar__count {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--fs-sm);
+  }
+
+  .gallery-bar__count strong {
+    color: var(--blue-900);
+  }
+
+  .albums {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    list-style: none;
+  }
+
+  .album {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  }
+
+  .album:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+    color: inherit;
+  }
+
+  .album__media {
+    aspect-ratio: 14 / 9;
+    overflow: hidden;
+    background: var(--blue-50);
+  }
+
+  .album__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s var(--ease);
+  }
+
+  .album:hover img {
+    transform: scale(1.06);
+  }
+
+  .album__body {
+    padding: 1rem 1.25rem 1.15rem;
+  }
+
+  .album__body strong {
+    display: block;
+    color: var(--blue-900);
+  }
+
+  .album__body span {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .album__open {
+    position: absolute;
+    right: 0.85rem;
+    top: 0.85rem;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.92);
+    color: var(--blue-800);
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  .album:hover .album__open {
+    background: var(--blue-700);
+    color: var(--white);
+  }
+
+  .gallery-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    margin: 2.5rem 0 0;
+    color: var(--muted);
+    font-size: var(--fs-sm);
+  }
+
+  .gallery-note :global(svg) {
+    color: var(--gold-500);
+  }
+</style>

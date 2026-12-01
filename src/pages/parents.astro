@@ -1,0 +1,206 @@
+---
+import { url } from '@/utils/url';
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Icon from '@/components/Icon.astro';
+import CtaBanner from '@/components/CtaBanner.astro';
+import { site } from '@/data/site';
+import hero from '@/assets/photos/laptop-student.jpg';
+import edconnect from '@/assets/brand/edconnect.png';
+
+const lmsFeatures = [
+  { icon: 'calendar-check', text: 'Attendance taken and recorded' },
+  { icon: 'book-open', text: 'Learning content by grade and subject' },
+  { icon: 'notebook-pen', text: 'Assignments, homework and quizzes' },
+  { icon: 'clipboard-check', text: 'Online submission and grading' },
+  { icon: 'users', text: 'Collaboration between students and teachers' },
+  { icon: 'target', text: 'Progress tracking and reports' },
+];
+
+const quickLinks = [
+  { icon: 'file-text', title: 'Admission forms', href: url('/admissions/#documents') },
+  { icon: 'shirt', title: 'Uniform guide', href: url('/admissions/uniform/') },
+  { icon: 'shield-check', title: 'Safety manual', href: url('/documents/safety-manual.pdf') },
+  { icon: 'clock', title: 'Attendance requirements', href: url('/documents/attendance-requirements.pdf') },
+  { icon: 'phone', title: 'Staff directory', href: url('/contact/#directory') },
+  { icon: 'calendar-check', title: 'Event gallery', href: url('/gallery/') },
+];
+---
+
+<BaseLayout title="Parents" description="Resources for NWIS parents: the EdConnect learning management system, Parent Council volunteering and quick links.">
+  <PageHero
+    title="For Parents"
+    eyebrow="School life"
+    lead="You are your child’s first educator. Here is how we work together, and everything you need in one place."
+    image={hero}
+    imageAlt="A student working on a laptop"
+  />
+
+  <section class="section">
+    <div class="container split">
+      <div data-reveal>
+        <p class="eyebrow">NWIS EdConnect LMS</p>
+        <h2>Learning anytime, anywhere</h2>
+        <p class="lead">
+          Our own Learning Management System puts lessons, homework and progress online, so students can learn from home
+          and parents can follow along.
+        </p>
+        <ul class="lms-features">
+          {
+            lmsFeatures.map((f) => (
+              <li>
+                <Icon name={f.icon} size={20} />
+                {f.text}
+              </li>
+            ))
+          }
+        </ul>
+        <a href={site.lmsUrl} class="btn btn--primary" target="_blank" rel="noopener">
+          Open the Student LMS <Icon name="external-link" />
+        </a>
+      </div>
+      <div class="lms-card" data-reveal style="--delay: 100ms">
+        <Image src={edconnect} alt="NWIS EdConnect logo" width={425} height={165} />
+        <p>Students and teachers access EdConnect through the NWIS portal at nwisportal.com.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container split">
+      <div data-reveal>
+        <p class="eyebrow">Parent Council</p>
+        <h2>Volunteers who open doors</h2>
+        <p class="lead">
+          The Parent Council brings together parents of enrolled students. From diverse backgrounds and professions, they
+          are a rich source of knowledge for our students.
+        </p>
+        <p class="text-muted">
+          Parents run sessions with senior students about the opportunities and demands of their careers, helping them pick
+          the right courses at the right universities. Doctors, dentists, engineers, architects, university professors and
+          accountants are among those who have volunteered so far.
+        </p>
+      </div>
+      <div class="volunteer card" data-reveal style="--delay: 100ms">
+        <span class="icon-badge"><Icon name="heart-handshake" /></span>
+        <h3>Would you like to volunteer?</h3>
+        <p>Share your career experience with our senior students. Get in touch and we’ll arrange a session.</p>
+        <a href={`mailto:${site.email}?subject=${encodeURIComponent('Parent Council volunteering')}`} class="btn btn--primary" style="align-self: flex-start; margin-top: 1rem">
+          Email the school <Icon name="mail" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Quick links</p>
+        <h2>Useful resources for families</h2>
+      </div>
+      <ul class="quick-links">
+        {
+          quickLinks.map((q) => (
+            <li>
+              <a href={q.href} target={q.href.endsWith('.pdf') ? '_blank' : undefined} rel={q.href.endsWith('.pdf') ? 'noopener' : undefined}>
+                <span class="icon-badge">
+                  <Icon name={q.icon} />
+                </span>
+                {q.title}
+                <Icon name="arrow-right" size={18} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBanner />
+</BaseLayout>
+
+<style>
+  .lms-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: 0.6rem 1.5rem;
+    margin: 1.5rem 0 2rem;
+    list-style: none;
+  }
+
+  .lms-features li {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--ink-soft);
+    font-weight: 600;
+    font-size: var(--fs-sm);
+  }
+
+  .lms-features li :global(svg) {
+    flex: none;
+    color: var(--blue-700);
+  }
+
+  .lms-card {
+    display: grid;
+    justify-items: center;
+    gap: 1.5rem;
+    padding: clamp(2rem, 5vw, 3.5rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    background:
+      radial-gradient(circle at 20% 0%, var(--blue-50), transparent 60%),
+      var(--white);
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+
+  .lms-card img {
+    width: min(100%, 360px);
+    height: auto;
+  }
+
+  .lms-card p {
+    margin: 0;
+    max-width: 40ch;
+    color: var(--muted);
+    font-size: var(--fs-sm);
+  }
+
+  .quick-links {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    list-style: none;
+  }
+
+  .quick-links a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--blue-900);
+    font-weight: 700;
+    text-decoration: none;
+    transition: border-color 0.2s, box-shadow 0.3s var(--ease), transform 0.3s var(--ease);
+  }
+
+  .quick-links a:hover {
+    border-color: var(--blue-200);
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+  }
+
+  .quick-links .icon-badge {
+    margin: 0;
+  }
+
+  .quick-links a > :global(svg:last-child) {
+    margin-left: auto;
+    color: var(--blue-700);
+  }
+</style>

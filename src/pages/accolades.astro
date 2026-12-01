@@ -1,0 +1,131 @@
+---
+import { url } from '@/utils/url';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Icon from '@/components/Icon.astro';
+import ZoomImage from '@/components/ZoomImage.astro';
+import Lightbox from '@/components/Lightbox.astro';
+import CtaBanner from '@/components/CtaBanner.astro';
+import { accolades } from '@/data/accolades';
+import { news } from '@/data/news';
+import hero from '@/assets/photos/science-experiment.jpg';
+
+const categories = ['all', ...new Set(accolades.map((a) => a.category))];
+---
+
+<BaseLayout title="Accolades" description="Academic, sporting and competition achievements of New World International School students.">
+  <PageHero
+    title="Accolades"
+    eyebrow="About NWIS"
+    crumbs={[{ label: 'About', href: url('/about/') }]}
+    lead="From world-topping exam results to national cricket selections, we are proud of every achievement."
+    image={hero}
+    imageAlt="A student building a science project"
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Academic honours</p>
+        <h2>Recent results and recognition</h2>
+      </div>
+      <ul class="honours">
+        {
+          news.map((n, i) => (
+            <li class="card" data-reveal style={`--delay: ${(i % 3) * 70}ms`}>
+              <div class="honours__top">
+                <span class="icon-badge">
+                  <Icon name={i < 2 ? 'trophy' : 'award'} />
+                </span>
+                <span class="tag">{n.tag}</span>
+              </div>
+              <h3>{n.title}</h3>
+              <p>{n.detail}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container">
+      <div class="section-head section-head--row">
+        <div>
+          <p class="eyebrow">Gallery of achievements</p>
+          <h2>Trophies, teams and champions</h2>
+        </div>
+        <div class="chips" data-filter="accolade-grid" role="group" aria-label="Filter by category">
+          {
+            categories.map((c) => (
+              <button type="button" class="chip" data-filter-value={c} aria-pressed={c === 'all' ? 'true' : 'false'}>
+                {c === 'all' ? 'All' : c}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <ul class="accolades" id="accolade-grid">
+        {
+          accolades.map((a) => (
+            <li data-filter-item={a.category}>
+              <ZoomImage src={a.image} alt={a.title} group="accolades" class="accolades__img" sizes="(min-width: 1100px) 380px, (min-width: 700px) 45vw, 92vw" />
+              <div class="accolades__body">
+                <span class="tag">{a.category}</span>
+                <h3>{a.title}</h3>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Lightbox />
+  <CtaBanner />
+</BaseLayout>
+
+<style>
+  .honours {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    list-style: none;
+  }
+
+  .honours__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .accolades {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    list-style: none;
+  }
+
+  .accolades li {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+  }
+
+  .accolades li :global(.accolades__img) {
+    aspect-ratio: 14 / 9;
+    border-radius: 0;
+  }
+
+  .accolades__body {
+    padding: 1.25rem 1.4rem 1.5rem;
+  }
+
+  .accolades__body h3 {
+    margin: 0.65rem 0 0;
+    font-size: 1.05rem;
+    line-height: 1.4;
+  }
+</style>

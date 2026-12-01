@@ -1,0 +1,262 @@
+---
+import { url } from '@/utils/url';
+import type { GetStaticPaths } from 'astro';
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Icon from '@/components/Icon.astro';
+import CtaBanner from '@/components/CtaBanner.astro';
+import SubjectTables from '@/components/SubjectTables.astro';
+import { programmes, type Programme } from '@/data/programmes';
+import { universityNotes } from '@/data/subjects';
+
+export const getStaticPaths = (() =>
+  programmes.map((programme, i) => ({
+    params: { slug: programme.slug },
+    props: {
+      programme,
+      prev: programmes[i - 1] ?? null,
+      next: programmes[i + 1] ?? null,
+    },
+  }))) satisfies GetStaticPaths;
+
+interface Props {
+  programme: Programme;
+  prev: Programme | null;
+  next: Programme | null;
+}
+
+const { programme: p, prev, next } = Astro.props;
+---
+
+<BaseLayout title={p.title} description={`${p.title} at New World International School, Al Khobar. ${p.summary}`}>
+  <PageHero
+    title={p.title}
+    eyebrow={p.stage}
+    crumbs={[{ label: 'Programmes', href: url('/programmes/') }]}
+    lead={p.summary}
+    image={p.banner}
+    imageAlt=""
+  />
+
+  <section class="section">
+    <div class="container split split--wide-text">
+      <div class="prose" data-reveal>
+        <p class="eyebrow">Overview</p>
+        <h2>
+          {p.slug === 'kindergarten' ? 'A joyful, nurturing start' : p.slug === 'high' ? 'Ready for university and beyond' : 'Building confident, engaged learners'}
+        </h2>
+        <p class="lead">{p.intro[0]}</p>
+        {p.intro.slice(1).map((para) => <p>{para}</p>)}
+      </div>
+      <div class="detail-media" data-reveal style="--delay: 120ms">
+        <div class="media">
+          <Image src={p.extra} alt={p.extraAlt} widths={[560, 900, 1500].filter((w) => w <= p.extra.width)} sizes="(min-width: 900px) 40vw, 92vw" />
+        </div>
+        <div class="detail-media__card">
+          <Icon name="calendar-check" size={22} />
+          <div>
+            <strong>Admissions open</strong>
+            <a href={url('/admissions/')}>
+              How to apply <Icon name="arrow-right" size={14} />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">{p.title}</p>
+        <h2>{p.highlightsTitle}</h2>
+      </div>
+      <div class="grid grid-4">
+        {
+          p.highlights.map((h, i) => (
+            <div class="card card--hover" data-reveal style={`--delay: ${i * 70}ms`}>
+              <span class="icon-badge">
+                <Icon name={h.icon} />
+              </span>
+              <h3>{h.title}</h3>
+              <p>{h.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {
+    p.slug === 'high' && (
+      <section class="section">
+        <div class="container split" style="align-items: start">
+          <div>
+            <p class="eyebrow">Subject guide</p>
+            <h2>Subjects offered at NWIS</h2>
+            <p class="lead">
+              Cambridge IGCSE is taken in over 150 countries. Students typically study 5 to 8 subjects, depending on
+              the requirements of the universities they plan to apply to.
+            </p>
+            <h3 style="margin-top: 2rem">University entry notes</h3>
+            <ul class="check-list" style="margin-bottom: 1.5rem">
+              {universityNotes.map((n) => (
+                <li>{n}</li>
+              ))}
+            </ul>
+            <p class="text-muted">
+              Before choosing, research a range of universities and careers so your subjects meet their entry
+              requirements. Learn more at{' '}
+              <a href="https://www.cambridgeinternational.org/" target="_blank" rel="noopener">
+                cambridgeinternational.org
+              </a>
+              .
+            </p>
+          </div>
+          <SubjectTables id="high-subjects" />
+        </div>
+      </section>
+    )
+  }
+
+  <nav class="section section--tight" aria-label="Other programmes">
+    <div class="container pager">
+      {
+        prev ? (
+          <a href={url(`/programmes/${prev.slug}/`)} class="pager__link">
+            <Icon name="arrow-left" />
+            <span>
+              <small>Previous stage</small>
+              {prev.title}
+            </span>
+          </a>
+        ) : (
+          <span />
+        )
+      }
+      <a href={url('/programmes/')} class="pager__all">All programmes</a>
+      {
+        next ? (
+          <a href={url(`/programmes/${next.slug}/`)} class="pager__link pager__link--next">
+            <span>
+              <small>Next stage</small>
+              {next.title}
+            </span>
+            <Icon name="arrow-right" />
+          </a>
+        ) : (
+          <a href={url('/external-exams/')} class="pager__link pager__link--next">
+            <span>
+              <small>Next</small>
+              External Exams
+            </span>
+            <Icon name="arrow-right" />
+          </a>
+        )
+      }
+    </div>
+  </nav>
+
+  <CtaBanner />
+</BaseLayout>
+
+<style>
+  .detail-media {
+    position: relative;
+  }
+
+  .detail-media .media {
+    aspect-ratio: 4 / 3.4;
+    box-shadow: var(--shadow);
+  }
+
+  .detail-media__card {
+    position: absolute;
+    left: -1rem;
+    bottom: -1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: var(--shadow-lg);
+    color: var(--blue-700);
+  }
+
+  .detail-media__card strong {
+    display: block;
+    color: var(--blue-900);
+    font-size: var(--fs-sm);
+  }
+
+  .detail-media__card a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  @media (max-width: 560px) {
+    .detail-media__card {
+      left: 0.75rem;
+    }
+  }
+
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .pager__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--blue-900);
+    font-weight: 700;
+    text-decoration: none;
+    justify-self: start;
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+
+  .pager__link:hover {
+    border-color: var(--blue-200);
+    background: var(--blue-50);
+  }
+
+  .pager__link--next {
+    justify-self: end;
+    text-align: right;
+  }
+
+  .pager__link small {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .pager__all {
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  @media (max-width: 640px) {
+    .pager {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .pager__all {
+      display: none;
+    }
+  }
+</style>

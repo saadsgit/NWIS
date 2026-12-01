@@ -1,0 +1,354 @@
+---
+import { url } from '@/utils/url';
+import Email from '@/components/Email.astro';
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Icon from '@/components/Icon.astro';
+import { site } from '@/data/site';
+import { telHref } from '@/data/contacts';
+import hero from '@/assets/photos/students-tablet.jpg';
+import kgPlay from '@/assets/photos/kg-play.jpg';
+
+const steps = [
+  {
+    title: 'Pay the entrance exam fee',
+    text: 'Visit the Accounts office (ground floor) to pay the entrance examination fee for KG 2 to Grade 12.',
+  },
+  {
+    title: 'Sit the entrance exam',
+    text: 'Grades 1–12: bring your receipt to the Academic Director’s office (first floor). KG 1–3: go to the Kindergarten section.',
+  },
+  {
+    title: 'Receive your results',
+    text: 'KG 1–3 results are announced the same day. Grades 1–12 results and the approval slip are issued three days after the exam.',
+  },
+  {
+    title: 'Collect the registration form',
+    text: 'Take the approval slip to the Accounts office to pay for the registration form, then collect it from the Registration/Admission section.',
+  },
+  {
+    title: 'Submit the form and documents',
+    text: 'Hand in the completed form with the required documents. After verification, your child’s roll number is issued.',
+  },
+  {
+    title: 'Pay fees and receive acceptance',
+    text: 'Pay the fees at the Accounts office. The Academic Director’s office then issues your acceptance letter. Welcome to NWIS!',
+  },
+];
+
+const documents = [
+  'Registration form, completed and signed by the parent',
+  'Health form, completed and signed by the parent',
+  'Child’s birth certificate: copy and original (the original is returned after verification)',
+  'Copies of the student’s and parents’ passports, Iqama and renewals',
+  'Report from the previous school attested by the MOE (if applicable)',
+  'Residence location map (if school transport is required)',
+  'Six recent passport-size photographs of the child',
+];
+
+const downloads = [
+  { title: 'Registration Form', href: url('/documents/registration-form.jpg'), type: 'JPG' },
+  { title: 'Health Form', href: url('/documents/health-form.jpg'), type: 'JPG' },
+  { title: 'Admission Checklist', href: url('/documents/admission-checklist.jpg'), type: 'JPG' },
+  { title: 'MOE Registration Form', href: url('/documents/moe-registration-form.jpg'), type: 'JPG' },
+  { title: 'Admission Flow Chart', href: url('/documents/admission-flow-chart.pdf'), type: 'PDF' },
+];
+
+const terms = [
+  'A one-time registration fee is payable for new students at the time of enrolment.',
+  'A re-registration fee is payable for students absent from school for more than two months.',
+  'A re-registration fee is payable for students joining Grade 1 from Kindergarten.',
+  'No term results or school leaving certificates are issued until all due fees are settled.',
+  'Fees are payable for the entire term, even if the student attends only part of it.',
+];
+
+const fees = [
+  'The tuition fee structure is available from the school admission office.',
+  'Tuition fees cover the full academic year and can be paid in full, in three term instalments, or in four instalments, each due before the 10th of its month.',
+  'Tuition fees paid are not refundable.',
+  'An annual charge applies for the Administration, Arts & Crafts, Technology and Practical levies.',
+];
+---
+
+<BaseLayout title="Admissions" description={`Admissions for ${site.admissionsYear} are open at New World International School. Step-by-step process, required documents, forms, fees and terms.`}>
+  <PageHero
+    title="Admissions"
+    eyebrow={`Now enrolling for ${site.admissionsYear}`}
+    lead="We want to meet your child! Here is everything you need to join the New World family, step by step."
+    image={hero}
+    imageAlt="Two students working together with a tablet"
+  >
+    <div class="btn-row" style="margin-top: 2rem">
+      <a href="#steps" class="btn btn--gold">See how to apply <Icon name="arrow-down" /></a>
+      <a href="#documents" class="btn btn--outline-light">Download forms</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container split">
+      <div data-reveal>
+        <p class="eyebrow">Welcome</p>
+        <h2>Every child brings unique gifts</h2>
+        <p class="lead">
+          We create an educational experience that shapes eager students into purposeful, ethical, independent learners.
+          Our students come from schools across the Kingdom and around the world, and they all share an insatiable
+          curiosity.
+        </p>
+        <p class="text-muted">
+          The diversity of our student body fosters mutual respect and the sharing of unique ideas. Your child’s gifts and
+          talents can benefit from, and be served by, our community. We’d love to meet your family.
+        </p>
+        <div class="quick">
+          <a href={telHref('+966534416548')} class="quick__item">
+            <Icon name="phone" />
+            <span><small>School Registrar</small>+966 53 441 6548</span>
+          </a>
+          <a href="mailto:maha@newworldschool.com.sa" class="quick__item">
+            <Icon name="mail" />
+            <span><small>Email the registrar</small><Email address="maha@newworldschool.com.sa" /></span>
+          </a>
+        </div>
+      </div>
+      <div class="media" style="aspect-ratio: 4 / 3" data-reveal>
+        <Image src={kgPlay} alt="Kindergarten children playing with building toys" widths={[400, 544]} sizes="(min-width: 900px) 46vw, 92vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="steps">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow">How to apply</p>
+        <h2>Six simple steps to enrolment</h2>
+        <p class="lead">Our admission staff will guide you at every stage. Here is what to expect when you visit the school.</p>
+      </div>
+      <ol class="steps steps--grid">
+        {
+          steps.map((s, i) => (
+            <li data-reveal style={`--delay: ${(i % 3) * 80}ms`}>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="documents">
+    <div class="container split" style="align-items: start">
+      <div>
+        <p class="eyebrow">Checklist</p>
+        <h2>Documents required</h2>
+        <p class="lead">Please bring the following when you submit your registration form.</p>
+        <ul class="check-list" style="margin-top: 1.5rem">
+          {documents.map((d) => <li>{d}</li>)}
+        </ul>
+      </div>
+      <div class="downloads">
+        <h3>Forms & downloads</h3>
+        <ul>
+          {
+            downloads.map((d) => (
+              <li>
+                <a href={d.href} target="_blank" rel="noopener">
+                  <span class="downloads__icon">
+                    <Icon name="file-text" />
+                  </span>
+                  <span class="downloads__text">
+                    <strong>{d.title}</strong>
+                    <small>{d.type}</small>
+                  </span>
+                  <Icon name="download" size={20} />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="fees">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Fees & policies</p>
+        <h2>Tuition fees and terms</h2>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <span class="icon-badge"><Icon name="clipboard-check" /></span>
+          <h3>Terms and conditions</h3>
+          <ul class="check-list" style="margin-top: 0.5rem">
+            {terms.map((t) => <li>{t}</li>)}
+          </ul>
+        </div>
+        <div class="card">
+          <span class="icon-badge"><Icon name="calendar-check" /></span>
+          <h3>Tuition fees</h3>
+          <ul class="check-list" style="margin-top: 0.5rem">
+            {fees.map((f) => <li>{f}</li>)}
+          </ul>
+        </div>
+      </div>
+      <div class="next">
+        <a href={url('/admissions/uniform/')} class="next__card">
+          <Icon name="shirt" size={28} />
+          <span><strong>School uniform</strong>See the uniform for each grade</span>
+          <Icon name="arrow-right" />
+        </a>
+        <a href={url('/contact/')} class="next__card">
+          <Icon name="bus" size={28} />
+          <span><strong>School transport</strong>Contact our bus contractor</span>
+          <Icon name="arrow-right" />
+        </a>
+        <a href={url('/contact/#visit')} class="next__card">
+          <Icon name="school" size={28} />
+          <span><strong>Visit the campus</strong>Book a tour with our team</span>
+          <Icon name="arrow-right" />
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .quick {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  .quick__item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--blue-700);
+    text-decoration: none;
+    word-break: break-word;
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+
+  .quick__item:hover {
+    border-color: var(--blue-200);
+    background: var(--blue-50);
+  }
+
+  .quick__item span {
+    color: var(--blue-900);
+    font-weight: 700;
+  }
+
+  .quick__item small {
+    display: block;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .steps--grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  }
+
+  .downloads {
+    padding: clamp(1.5rem, 3vw, 2rem);
+    border-radius: var(--radius-lg);
+    background: var(--blue-900);
+    color: var(--white);
+  }
+
+  .downloads h3 {
+    color: var(--white);
+    margin-bottom: 1.25rem;
+  }
+
+  .downloads ul {
+    display: grid;
+    gap: 0.6rem;
+    list-style: none;
+  }
+
+  .downloads a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-radius: var(--radius-sm);
+    background: rgb(255 255 255 / 0.05);
+    color: var(--white);
+    text-decoration: none;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+
+  .downloads a:hover {
+    background: rgb(255 255 255 / 0.12);
+    border-color: rgb(255 255 255 / 0.3);
+  }
+
+  .downloads__icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border-radius: 10px;
+    background: var(--gold-500);
+    color: var(--blue-950);
+  }
+
+  .downloads__text {
+    flex: 1;
+  }
+
+  .downloads__text strong {
+    display: block;
+  }
+
+  .downloads__text small {
+    color: rgb(255 255 255 / 0.6);
+    font-weight: 600;
+  }
+
+  .next {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    margin-top: 2.5rem;
+  }
+
+  .next__card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.4rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--blue-700);
+    text-decoration: none;
+    transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  }
+
+  .next__card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+  }
+
+  .next__card span {
+    flex: 1;
+    color: var(--muted);
+    font-size: var(--fs-sm);
+  }
+
+  .next__card strong {
+    display: block;
+    color: var(--blue-900);
+    font-size: 1rem;
+  }
+</style>

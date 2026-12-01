@@ -1,0 +1,130 @@
+---
+import { url } from '@/utils/url';
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { testimonials } from '@/data/testimonials';
+---
+
+<section class="section testimonials" aria-labelledby="testimonials-title">
+  <div class="container">
+    <div class="section-head section-head--row">
+      <div>
+        <p class="eyebrow">In their words</p>
+        <h2 id="testimonials-title">What our graduates say</h2>
+      </div>
+      <a href={url('/alumni/')} class="link-arrow">Read more alumni stories <Icon name="arrow-right" /></a>
+    </div>
+
+    <div class="carousel" data-carousel data-autoplay aria-roledescription="carousel">
+      <ul class="carousel__track" data-carousel-track>
+        {
+          testimonials.map((t, i) => (
+            <li class="quote" aria-roledescription="slide" aria-label={`${i + 1} of ${testimonials.length}`}>
+              <Icon name="quote" size={36} class="quote-mark" />
+              <blockquote>
+                <p>{t.quote}</p>
+              </blockquote>
+              <div class="quote__person">
+                <Image src={t.photo} alt="" width={56} height={56} />
+                <div>
+                  <strong>{t.name}</strong>
+                  <span>{t.role}</span>
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="carousel__controls">
+        <button class="icon-btn" type="button" data-carousel-prev aria-label="Previous testimonial">
+          <Icon name="chevron-left" />
+        </button>
+        <div class="carousel-dots" data-carousel-dots></div>
+        <button class="icon-btn" type="button" data-carousel-next aria-label="Next testimonial">
+          <Icon name="chevron-right" />
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .carousel__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(100%, 520px);
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    list-style: none;
+    padding-bottom: 0.5rem;
+  }
+
+  .carousel__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (min-width: 1100px) {
+    .carousel__track {
+      grid-auto-columns: calc((100% - 2.5rem) / 3);
+    }
+  }
+
+  .quote {
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    scroll-snap-align: start;
+  }
+
+  .quote blockquote {
+    flex: 1;
+    margin: 1rem 0 1.75rem;
+  }
+
+  .quote blockquote p {
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+
+  .quote__person {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .quote__person img {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 3px var(--blue-100);
+  }
+
+  .quote__person strong {
+    display: block;
+    color: var(--blue-900);
+  }
+
+  .quote__person span {
+    display: block;
+    font-size: var(--fs-xs);
+    color: var(--muted);
+  }
+
+  .carousel__controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+</style>

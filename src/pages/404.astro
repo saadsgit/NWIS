@@ -1,0 +1,45 @@
+---
+import { url } from '@/utils/url';
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/Icon.astro';
+import emblem from '@/assets/brand/emblem.png';
+
+const links = [
+  { label: 'Admissions', href: url('/admissions/') },
+  { label: 'Our programmes', href: url('/programmes/') },
+  { label: 'About NWIS', href: url('/about/') },
+  { label: 'Contact us', href: url('/contact/') },
+];
+---
+
+<BaseLayout title="Page not found">
+  <section class="section notfound">
+    <div class="container container--narrow">
+      <Image src={emblem} alt="" width={120} height={119} class="notfound__logo" />
+      <p class="eyebrow">Error 404</p>
+      <h1>We couldn’t find that page</h1>
+      <p class="lead">The page may have moved as part of our new website. Try one of these instead:</p>
+      <div class="btn-row" style="justify-content: center; margin-top: 2rem">
+        <a href={url('/')} class="btn btn--primary"><Icon name="house-heart" /> Back to home</a>
+        {links.map((l) => <a href={l.href} class="btn btn--outline">{l.label}</a>)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound {
+    text-align: center;
+  }
+
+  .notfound .eyebrow {
+    justify-content: center;
+  }
+
+  :global(.notfound__logo) {
+    width: 110px;
+    height: auto;
+    margin: 0 auto 1.5rem;
+  }
+</style>

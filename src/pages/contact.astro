@@ -1,0 +1,386 @@
+---
+import Email from '@/components/Email.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Icon from '@/components/Icon.astro';
+import { site } from '@/data/site';
+import { contactGroups, telHref } from '@/data/contacts';
+
+const cards = [
+  { icon: 'phone', title: 'Call us', value: site.phone, href: site.phoneHref, note: 'General enquiries' },
+  { icon: 'mail', title: 'Email us', value: site.email, href: `mailto:${site.email}`, note: 'We reply as soon as possible' },
+  { icon: 'map-pin', title: 'Visit us', value: 'Qurtabah District, Al Khobar', href: site.address.mapsLink, note: 'Get directions', external: true },
+  { icon: 'graduation-cap', title: 'Careers', value: site.careersEmail, href: `mailto:${site.careersEmail}`, note: 'Email your CV to join our team' },
+];
+
+const topics = ['Admissions enquiry', 'Book a school visit', 'Fees & payments', 'Transport', 'General question'];
+const grades = ['Kindergarten', 'Primary School', 'Middle School', 'High School'];
+---
+
+<BaseLayout title="Contact Us" description="Contact New World International School in Al Khobar. Phone, email, address, map and a directory of school staff.">
+  <PageHero
+    title="Contact Us"
+    eyebrow="We’re here to help"
+    lead="Questions about admissions, fees, transport or anything else? Call, email or send us a message, and we’ll get back to you."
+  />
+
+  <section class="section section--tight">
+    <div class="container">
+      <ul class="contact-cards">
+        {
+          cards.map((c, i) => (
+            <li data-reveal style={`--delay: ${i * 70}ms`}>
+              <a href={c.href} target={c.external ? '_blank' : undefined} rel={c.external ? 'noopener' : undefined} class="card">
+                <span class="icon-badge">
+                  <Icon name={c.icon} />
+                </span>
+                <h2>{c.title}</h2>
+                <strong>{c.value.includes('@') ? <Email address={c.value} /> : c.value}</strong>
+                <span>{c.note}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="visit" style="padding-top: 0">
+    <div class="container contact-main">
+      <div class="contact-form card">
+        <p class="eyebrow">Send a message</p>
+        <h2>Enquire or book a visit</h2>
+        <p class="text-muted">
+          Fill in the form and it will open in your email app, addressed to our school office. Prefer to talk?{' '}
+          <a href={site.phoneHref}>Call {site.phone}</a>.
+        </p>
+        <form data-mailto-form={site.email} novalidate>
+          <div class="field-row">
+            <label>
+              <span>Parent name *</span>
+              <input name="name" type="text" autocomplete="name" required />
+            </label>
+            <label>
+              <span>Email *</span>
+              <input name="email" type="email" autocomplete="email" required />
+            </label>
+          </div>
+          <div class="field-row">
+            <label>
+              <span>Phone</span>
+              <input name="phone" type="tel" autocomplete="tel" inputmode="tel" />
+            </label>
+            <label>
+              <span>Topic *</span>
+              <select name="topic" required>
+                {topics.map((t) => <option>{t}</option>)}
+              </select>
+            </label>
+          </div>
+          <label>
+            <span>Grade of interest</span>
+            <select name="grade">
+              <option value="">Select a grade (optional)</option>
+              {grades.map((g) => <option>{g}</option>)}
+            </select>
+          </label>
+          <label>
+            <span>Message *</span>
+            <textarea name="message" rows="5" required placeholder="Tell us about your child and how we can help"></textarea>
+          </label>
+          <button type="submit" class="btn btn--primary">Send message <Icon name="arrow-right" /></button>
+          <p class="form-note" data-form-note hidden>
+            <Icon name="circle-check" size={18} /> Your email app should now be open with your message ready to send.
+          </p>
+        </form>
+      </div>
+
+      <div class="contact-side">
+        <div class="contact-map">
+          <iframe
+            src={site.address.mapsEmbed}
+            title="Map showing New World International School in Al Khobar"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen></iframe>
+        </div>
+        <div class="contact-address">
+          <Icon name="map-pin" size={22} />
+          <address>
+            <strong>New World International School</strong>
+            {site.address.lines.map((l) => <span>{l}</span>)}
+          </address>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="directory">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Staff directory</p>
+        <h2>Reach the right person</h2>
+      </div>
+      <div class="directory">
+        {
+          contactGroups.map((g) => (
+            <div class="directory__group">
+              <h3>{g.title}</h3>
+              <ul>
+                {g.people.map((p) => (
+                  <li>
+                    <div class="directory__who">
+                      <strong>{p.name}</strong>
+                      <span>{p.role}</span>
+                    </div>
+                    <div class="directory__how">
+                      {p.phone && (
+                        <a href={telHref(p.phone)}>
+                          <Icon name="phone" size={16} /> {p.phone}
+                        </a>
+                      )}
+                      {p.email && (
+                        <a href={`mailto:${p.email}`}>
+                          <Icon name="mail" size={16} /> <span><Email address={p.email} /></span>
+                        </a>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-cards {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    list-style: none;
+    margin-top: calc(var(--section-y) * -0.9);
+    position: relative;
+    z-index: 2;
+  }
+
+  .contact-cards .card {
+    height: 100%;
+    box-shadow: var(--shadow);
+  }
+
+  .contact-cards h2 {
+    margin-bottom: 0.3rem;
+    font-family: var(--font-sans);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .contact-cards strong {
+    color: var(--blue-900);
+    word-break: break-word;
+  }
+
+  .contact-cards span:last-child {
+    margin-top: 0.3rem;
+    font-size: var(--fs-sm);
+    color: var(--blue-700);
+    font-weight: 600;
+  }
+
+  .contact-main {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 1000px) {
+    .contact-main {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+  }
+
+  .contact-form form {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .field-row {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  }
+
+  label {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  label span {
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--blue-900);
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--fs-sm);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--blue-600);
+    box-shadow: 0 0 0 4px var(--blue-100);
+  }
+
+  input:user-invalid,
+  textarea:user-invalid {
+    border-color: #d92d3a;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  .contact-form button {
+    justify-self: start;
+  }
+
+  .form-note {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    color: #157a47;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+  }
+
+  .contact-side {
+    display: grid;
+    gap: 1rem;
+    grid-template-rows: 1fr auto;
+  }
+
+  .contact-map {
+    min-height: 360px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--blue-50);
+  }
+
+  .contact-map iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 360px;
+    border: 0;
+  }
+
+  .contact-address {
+    display: flex;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--radius);
+    background: var(--blue-900);
+    color: rgb(255 255 255 / 0.8);
+  }
+
+  .contact-address :global(svg) {
+    flex: none;
+    color: var(--gold-400);
+  }
+
+  .contact-address address {
+    display: grid;
+    font-style: normal;
+    font-size: var(--fs-sm);
+  }
+
+  .contact-address strong {
+    color: var(--white);
+  }
+
+  .directory {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .directory__group {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+  }
+
+  .directory__group h3 {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+  }
+
+  .directory__group ul {
+    display: grid;
+    list-style: none;
+  }
+
+  .directory__group li {
+    display: grid;
+    gap: 0.5rem 1.5rem;
+    padding-block: 0.9rem;
+    border-top: 1px solid var(--line);
+  }
+
+  @media (min-width: 800px) {
+    .directory__group li {
+      grid-template-columns: 1fr 1.3fr;
+      align-items: center;
+    }
+  }
+
+  .directory__who strong {
+    display: block;
+    color: var(--blue-900);
+  }
+
+  .directory__who span {
+    font-size: var(--fs-sm);
+    color: var(--muted);
+  }
+
+  .directory__how {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+    font-size: var(--fs-sm);
+  }
+
+  .directory__how a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+    text-decoration: none;
+    word-break: break-word;
+  }
+
+  .directory__how a:hover {
+    text-decoration: underline;
+  }
+</style>
