@@ -1,4 +1,5 @@
 ---
+import { url } from '@/utils/url';
 import Icon from './Icon.astro';
 import { site } from '@/data/site';
 
@@ -22,8 +23,8 @@ const {
         <p>{text}</p>
       </div>
       <div class="cta__actions">
-        <a href="/admissions/" class="btn btn--gold">Start your application <Icon name="arrow-right" /></a>
-        <a href="/contact/#visit" class="btn btn--outline-light">Book a school visit</a>
+        <a href={url('/admissions/')} class="btn btn--gold">Start your application <Icon name="arrow-right" /></a>
+        <a href={url('/contact/#visit')} class="btn btn--outline-light">Book a school visit</a>
         <a href={site.phoneHref} class="cta__phone"><Icon name="phone" size={18} /> Or call {site.phone}</a>
       </div>
     </div>

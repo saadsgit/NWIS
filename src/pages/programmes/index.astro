@@ -1,4 +1,5 @@
 ---
+import { url } from '@/utils/url';
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
@@ -67,7 +68,7 @@ const pathway = [
                   <li>{h.title}</li>
                 ))}
               </ul>
-              <a href={`/programmes/${p.slug}/`} class="btn btn--primary">
+              <a href={url(`/programmes/${p.slug}/`)} class="btn btn--primary">
                 Explore {p.title} <Icon name="arrow-right" />
               </a>
             </div>
@@ -79,13 +80,13 @@ const pathway = [
 
   <section class="section">
     <div class="container grid grid-2">
-      <a href="/external-exams/" class="card" data-reveal>
+      <a href={url('/external-exams/')} class="card" data-reveal>
         <span class="icon-badge"><Icon name="clipboard-check" /></span>
         <h3>External examinations</h3>
         <p>Cambridge Checkpoint, IGCSE, AS & A Level: what students take, when, and how we prepare them.</p>
         <span class="link-arrow" style="margin-top: 1rem">View exam guide <Icon name="arrow-right" /></span>
       </a>
-      <a href="/teaching-learning/" class="card" data-reveal style="--delay: 100ms">
+      <a href={url('/teaching-learning/')} class="card" data-reveal style="--delay: 100ms">
         <span class="icon-badge"><Icon name="monitor-smartphone" /></span>
         <h3>Teaching & learning</h3>
         <p>Smart classrooms, 21st-century skills and a safe, supportive learning environment.</p>

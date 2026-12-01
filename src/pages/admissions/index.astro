@@ -1,4 +1,5 @@
 ---
+import { url } from '@/utils/url';
 import Email from '@/components/Email.astro';
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -47,11 +48,11 @@ const documents = [
 ];
 
 const downloads = [
-  { title: 'Registration Form', href: '/documents/registration-form.jpg', type: 'JPG' },
-  { title: 'Health Form', href: '/documents/health-form.jpg', type: 'JPG' },
-  { title: 'Admission Checklist', href: '/documents/admission-checklist.jpg', type: 'JPG' },
-  { title: 'MOE Registration Form', href: '/documents/moe-registration-form.jpg', type: 'JPG' },
-  { title: 'Admission Flow Chart', href: '/documents/admission-flow-chart.pdf', type: 'PDF' },
+  { title: 'Registration Form', href: url('/documents/registration-form.jpg'), type: 'JPG' },
+  { title: 'Health Form', href: url('/documents/health-form.jpg'), type: 'JPG' },
+  { title: 'Admission Checklist', href: url('/documents/admission-checklist.jpg'), type: 'JPG' },
+  { title: 'MOE Registration Form', href: url('/documents/moe-registration-form.jpg'), type: 'JPG' },
+  { title: 'Admission Flow Chart', href: url('/documents/admission-flow-chart.pdf'), type: 'PDF' },
 ];
 
 const terms = [
@@ -194,17 +195,17 @@ const fees = [
         </div>
       </div>
       <div class="next">
-        <a href="/admissions/uniform/" class="next__card">
+        <a href={url('/admissions/uniform/')} class="next__card">
           <Icon name="shirt" size={28} />
           <span><strong>School uniform</strong>See the uniform for each grade</span>
           <Icon name="arrow-right" />
         </a>
-        <a href="/contact/" class="next__card">
+        <a href={url('/contact/')} class="next__card">
           <Icon name="bus" size={28} />
           <span><strong>School transport</strong>Contact our bus contractor</span>
           <Icon name="arrow-right" />
         </a>
-        <a href="/contact/#visit" class="next__card">
+        <a href={url('/contact/#visit')} class="next__card">
           <Icon name="school" size={28} />
           <span><strong>Visit the campus</strong>Book a tour with our team</span>
           <Icon name="arrow-right" />

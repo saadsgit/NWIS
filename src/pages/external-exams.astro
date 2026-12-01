@@ -1,4 +1,5 @@
 ---
+import { url } from '@/utils/url';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
 import Icon from '@/components/Icon.astro';
@@ -43,7 +44,7 @@ const checkpointFeatures = [
   <PageHero
     title="External Exams"
     eyebrow="Academics"
-    crumbs={[{ label: 'Academics', href: '/programmes/' }]}
+    crumbs={[{ label: 'Academics', href: url('/programmes/') }]}
     lead="Internationally recognised examinations that open doors to universities around the world."
     image={hero}
     imageAlt="Students using microscopes in the science lab"

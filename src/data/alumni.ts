@@ -1,4 +1,5 @@
 import type { ImageMetadata } from 'astro';
+import { url } from '@/utils/url';
 import ameera from '@/assets/alumni/ameera.jpg';
 import saeeda from '@/assets/alumni/saeeda.jpg';
 import arwa from '@/assets/alumni/arwa.jpg';
@@ -66,5 +67,5 @@ export const alumniStories: AlumniStory[] = [
 
 export const alumniLists = ['2023-24', '2022-23', '2021-22', '2020-21', '2019-20', '2018-19', '2017-18'].map((year) => ({
   year: year.replace('-', '–'),
-  href: `/documents/alumni/alumni-${year}.pdf`,
+  href: url(`/documents/alumni/alumni-${year}.pdf`),
 }));

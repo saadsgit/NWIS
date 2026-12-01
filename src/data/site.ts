@@ -1,3 +1,5 @@
+import { url } from '@/utils/url';
+
 export const site = {
   name: 'New World International School',
   shortName: 'NWIS',
@@ -39,46 +41,46 @@ export type NavGroup = { label: string; href: string; children?: NavLink[] };
 export const nav: NavGroup[] = [
   {
     label: 'About',
-    href: '/about/',
+    href: url('/about/'),
     children: [
-      { label: 'About NWIS', href: '/about/', description: 'Our story, vision and mission' },
-      { label: 'Leadership', href: '/leadership/', description: 'Meet the team leading our school' },
-      { label: 'Graduate Profile', href: '/graduate-profile/', description: 'The qualities every NWIS graduate develops' },
-      { label: 'Accolades', href: '/accolades/', description: 'Awards and achievements' },
+      { label: 'About NWIS', href: url('/about/'), description: 'Our story, vision and mission' },
+      { label: 'Leadership', href: url('/leadership/'), description: 'Meet the team leading our school' },
+      { label: 'Graduate Profile', href: url('/graduate-profile/'), description: 'The qualities every NWIS graduate develops' },
+      { label: 'Accolades', href: url('/accolades/'), description: 'Awards and achievements' },
     ],
   },
   {
     label: 'Academics',
-    href: '/programmes/',
+    href: url('/programmes/'),
     children: [
-      { label: 'Kindergarten', href: '/programmes/kindergarten/', description: 'Play-based early years learning' },
-      { label: 'Primary School', href: '/programmes/primary/', description: 'Strong foundations on the Cambridge Pathway' },
-      { label: 'Middle School', href: '/programmes/middle/', description: 'Learners aged 11 to 14' },
-      { label: 'High School', href: '/programmes/high/', description: 'IGCSE, AS & A Level and High School Diploma' },
-      { label: 'External Exams', href: '/external-exams/', description: 'Checkpoint, IGCSE, AS & A Level' },
-      { label: 'Teaching & Learning', href: '/teaching-learning/', description: 'Smart classrooms and 21st-century skills' },
+      { label: 'Kindergarten', href: url('/programmes/kindergarten/'), description: 'Play-based early years learning' },
+      { label: 'Primary School', href: url('/programmes/primary/'), description: 'Strong foundations on the Cambridge Pathway' },
+      { label: 'Middle School', href: url('/programmes/middle/'), description: 'Learners aged 11 to 14' },
+      { label: 'High School', href: url('/programmes/high/'), description: 'IGCSE, AS & A Level and High School Diploma' },
+      { label: 'External Exams', href: url('/external-exams/'), description: 'Checkpoint, IGCSE, AS & A Level' },
+      { label: 'Teaching & Learning', href: url('/teaching-learning/'), description: 'Smart classrooms and 21st-century skills' },
     ],
   },
   {
     label: 'Admissions',
-    href: '/admissions/',
+    href: url('/admissions/'),
     children: [
-      { label: 'How to Apply', href: '/admissions/', description: 'Step-by-step admission process' },
-      { label: 'Forms & Documents', href: '/admissions/#documents', description: 'Download registration forms' },
-      { label: 'Fees & Terms', href: '/admissions/#fees', description: 'Tuition payment and policies' },
-      { label: 'Uniform', href: '/admissions/uniform/', description: 'Uniform guide for every grade' },
+      { label: 'How to Apply', href: url('/admissions/'), description: 'Step-by-step admission process' },
+      { label: 'Forms & Documents', href: url('/admissions/#documents'), description: 'Download registration forms' },
+      { label: 'Fees & Terms', href: url('/admissions/#fees'), description: 'Tuition payment and policies' },
+      { label: 'Uniform', href: url('/admissions/uniform/'), description: 'Uniform guide for every grade' },
     ],
   },
   {
     label: 'School Life',
-    href: '/campus/',
+    href: url('/campus/'),
     children: [
-      { label: 'Our Campus', href: '/campus/', description: 'Facilities, library and safety' },
-      { label: 'Students', href: '/students/', description: 'Student council, houses and counselling' },
-      { label: 'Parents', href: '/parents/', description: 'EdConnect LMS and Parent Council' },
-      { label: 'Alumni', href: '/alumni/', description: 'Our graduates and their stories' },
-      { label: 'Gallery', href: '/gallery/', description: 'Photos from school events' },
+      { label: 'Our Campus', href: url('/campus/'), description: 'Facilities, library and safety' },
+      { label: 'Students', href: url('/students/'), description: 'Student council, houses and counselling' },
+      { label: 'Parents', href: url('/parents/'), description: 'EdConnect LMS and Parent Council' },
+      { label: 'Alumni', href: url('/alumni/'), description: 'Our graduates and their stories' },
+      { label: 'Gallery', href: url('/gallery/'), description: 'Photos from school events' },
     ],
   },
-  { label: 'Contact', href: '/contact/' },
+  { label: 'Contact', href: url('/contact/') },
 ];

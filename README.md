@@ -90,3 +90,16 @@ Edit `admissionsYear` in `src/data/site.ts`. The announcement bar, hero button, 
 
 - The **Contact** form opens the visitor's email app with the message pre-filled, so no server is needed. To receive submissions directly instead, point the form at a form service (e.g. Formspree) or a small backend.
 - The home-page statistics (students, teachers, awards) are taken from the current site. The "50+ nationalities" figure comes from the current About page. Update them in `src/data/site.ts`.
+
+## Deploying to GitHub Pages
+
+`.github/workflows/deploy.yml` builds the site and publishes `dist/` to GitHub Pages on every push to `main` (and on manual runs). In the repository settings, set **Pages > Source** to **GitHub Actions**. The live site is at <https://saadsgit.github.io/NWIS/>.
+
+The site is served from a sub-folder there, so the workflow sets two environment variables that `astro.config.mjs` reads:
+
+- `SITE_URL`: the origin, used for canonical URLs and social image links (default `https://www.newworldschool.com.sa`).
+- `BASE_PATH`: the sub-folder (default `/`).
+
+Internal links and `public/` file URLs go through the `url()` helper in `src/utils/url.ts`, which adds the base path. Use it for any new root-relative link, for example `href={url('/about/')}`.
+
+To deploy at the real domain root, run `npm run build` without those variables and upload `dist/`.

@@ -1,4 +1,5 @@
 ---
+import { url } from '@/utils/url';
 import { Image } from 'astro:assets';
 import emblem from '@/assets/brand/emblem.png';
 import wordmark from '@/assets/brand/wordmark.png';
@@ -12,7 +13,7 @@ interface Props {
 const { variant = 'default', class: className } = Astro.props;
 ---
 
-<a href="/" class:list={['logo', `logo--${variant}`, className]} aria-label="New World International School, home">
+<a href={url('/')} class:list={['logo', `logo--${variant}`, className]} aria-label="New World International School, home">
   <span class="logo__emblem">
     <Image src={emblem} alt="" width={120} height={119} loading="eager" />
   </span>

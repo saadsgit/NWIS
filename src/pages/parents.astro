@@ -1,4 +1,5 @@
 ---
+import { url } from '@/utils/url';
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
@@ -18,12 +19,12 @@ const lmsFeatures = [
 ];
 
 const quickLinks = [
-  { icon: 'file-text', title: 'Admission forms', href: '/admissions/#documents' },
-  { icon: 'shirt', title: 'Uniform guide', href: '/admissions/uniform/' },
-  { icon: 'shield-check', title: 'Safety manual', href: '/documents/safety-manual.pdf' },
-  { icon: 'clock', title: 'Attendance requirements', href: '/documents/attendance-requirements.pdf' },
-  { icon: 'phone', title: 'Staff directory', href: '/contact/#directory' },
-  { icon: 'calendar-check', title: 'Event gallery', href: '/gallery/' },
+  { icon: 'file-text', title: 'Admission forms', href: url('/admissions/#documents') },
+  { icon: 'shirt', title: 'Uniform guide', href: url('/admissions/uniform/') },
+  { icon: 'shield-check', title: 'Safety manual', href: url('/documents/safety-manual.pdf') },
+  { icon: 'clock', title: 'Attendance requirements', href: url('/documents/attendance-requirements.pdf') },
+  { icon: 'phone', title: 'Staff directory', href: url('/contact/#directory') },
+  { icon: 'calendar-check', title: 'Event gallery', href: url('/gallery/') },
 ];
 ---
 

@@ -1,4 +1,5 @@
 ---
+import { url } from '@/utils/url';
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
@@ -24,7 +25,7 @@ const skills = [
   <PageHero
     title="Teaching & Learning"
     eyebrow="Academics"
-    crumbs={[{ label: 'Academics', href: '/programmes/' }]}
+    crumbs={[{ label: 'Academics', href: url('/programmes/') }]}
     lead="Keeping pace with a fast-changing world, so lessons are interesting, innovative and interactive."
     image={hero}
     imageAlt="A student counting on a large wooden abacus"
@@ -91,10 +92,10 @@ const skills = [
           all students.
         </p>
         <div class="btn-row" style="margin-top: 1.5rem">
-          <a href="/documents/safety-manual.pdf" class="btn btn--primary" target="_blank" rel="noopener">
+          <a href={url('/documents/safety-manual.pdf')} class="btn btn--primary" target="_blank" rel="noopener">
             <Icon name="file-text" /> Safety manual (PDF)
           </a>
-          <a href="/documents/attendance-requirements.pdf" class="btn btn--outline" target="_blank" rel="noopener">
+          <a href={url('/documents/attendance-requirements.pdf')} class="btn btn--outline" target="_blank" rel="noopener">
             <Icon name="file-text" /> Attendance requirements (PDF)
           </a>
         </div>

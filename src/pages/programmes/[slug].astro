@@ -1,4 +1,5 @@
 ---
+import { url } from '@/utils/url';
 import type { GetStaticPaths } from 'astro';
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -32,7 +33,7 @@ const { programme: p, prev, next } = Astro.props;
   <PageHero
     title={p.title}
     eyebrow={p.stage}
-    crumbs={[{ label: 'Programmes', href: '/programmes/' }]}
+    crumbs={[{ label: 'Programmes', href: url('/programmes/') }]}
     lead={p.summary}
     image={p.banner}
     imageAlt=""
@@ -56,7 +57,7 @@ const { programme: p, prev, next } = Astro.props;
           <Icon name="calendar-check" size={22} />
           <div>
             <strong>Admissions open</strong>
-            <a href="/admissions/">
+            <a href={url('/admissions/')}>
               How to apply <Icon name="arrow-right" size={14} />
             </a>
           </div>
@@ -123,7 +124,7 @@ const { programme: p, prev, next } = Astro.props;
     <div class="container pager">
       {
         prev ? (
-          <a href={`/programmes/${prev.slug}/`} class="pager__link">
+          <a href={url(`/programmes/${prev.slug}/`)} class="pager__link">
             <Icon name="arrow-left" />
             <span>
               <small>Previous stage</small>
@@ -134,10 +135,10 @@ const { programme: p, prev, next } = Astro.props;
           <span />
         )
       }
-      <a href="/programmes/" class="pager__all">All programmes</a>
+      <a href={url('/programmes/')} class="pager__all">All programmes</a>
       {
         next ? (
-          <a href={`/programmes/${next.slug}/`} class="pager__link pager__link--next">
+          <a href={url(`/programmes/${next.slug}/`)} class="pager__link pager__link--next">
             <span>
               <small>Next stage</small>
               {next.title}
@@ -145,7 +146,7 @@ const { programme: p, prev, next } = Astro.props;
             <Icon name="arrow-right" />
           </a>
         ) : (
-          <a href="/external-exams/" class="pager__link pager__link--next">
+          <a href={url('/external-exams/')} class="pager__link pager__link--next">
             <span>
               <small>Next</small>
               External Exams

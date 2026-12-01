@@ -1,4 +1,5 @@
 ---
+import { url } from '@/utils/url';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
 import Icon from '@/components/Icon.astro';
@@ -27,7 +28,7 @@ const items = [
   <PageHero
     title="School Uniform"
     eyebrow="Admissions"
-    crumbs={[{ label: 'Admissions', href: '/admissions/' }]}
+    crumbs={[{ label: 'Admissions', href: url('/admissions/') }]}
     lead="Designed for local weather, comfort and durability, because learning through exploration isn’t always mess-free!"
     image={hero}
     imageAlt="Primary students in uniform working at their desks"

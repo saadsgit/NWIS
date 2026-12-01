@@ -1,4 +1,5 @@
 ---
+import { url } from '@/utils/url';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import { nav, site } from '@/data/site';
@@ -6,7 +7,7 @@ import { nav, site } from '@/data/site';
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 const isActive = (href: string) => {
   const clean = href.split('#')[0];
-  return clean === '/' ? path === '/' : path.startsWith(clean);
+  return clean === url('/') ? path === clean : path.startsWith(clean);
 };
 const groupActive = (group: (typeof nav)[number]) =>
   isActive(group.href) || (group.children ?? []).some((c) => isActive(c.href));
@@ -18,7 +19,7 @@ const groupActive = (group: (typeof nav)[number]) =>
     <p>
       <span class="announce__long">Admissions for </span><strong>{site.admissionsYear}</strong><span class="announce__short"> admissions</span> are now open.
     </p>
-    <a href="/admissions/">Apply now <Icon name="arrow-right" size={15} /></a>
+    <a href={url('/admissions/')}>Apply now <Icon name="arrow-right" size={15} /></a>
   </div>
 </div>
 
@@ -95,8 +96,8 @@ const groupActive = (group: (typeof nav)[number]) =>
     </nav>
 
     <div class="site-header__actions">
-      <a href="/contact/#visit" class="btn btn--outline btn--sm header-visit">Book a visit</a>
-      <a href="/admissions/" class="btn btn--primary btn--sm header-apply">Apply now</a>
+      <a href={url('/contact/#visit')} class="btn btn--outline btn--sm header-visit">Book a visit</a>
+      <a href={url('/admissions/')} class="btn btn--primary btn--sm header-apply">Apply now</a>
       <button class="menu-toggle" type="button" aria-controls="mobile-nav" aria-expanded="false" data-menu-open>
         <Icon name="menu" size={24} />
         <span class="sr-only">Open menu</span>
@@ -148,8 +149,8 @@ const groupActive = (group: (typeof nav)[number]) =>
     </nav>
 
     <div class="mobile-nav__cta">
-      <a href="/admissions/" class="btn btn--primary">Apply now <Icon name="arrow-right" /></a>
-      <a href="/contact/#visit" class="btn btn--outline">Book a school visit</a>
+      <a href={url('/admissions/')} class="btn btn--primary">Apply now <Icon name="arrow-right" /></a>
+      <a href={url('/contact/#visit')} class="btn btn--outline">Book a school visit</a>
       <a href={site.lmsUrl} class="btn btn--outline" target="_blank" rel="noopener"><Icon name="laptop" /> Student LMS</a>
     </div>
 

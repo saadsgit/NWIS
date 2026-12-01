@@ -1,4 +1,5 @@
 ---
+import { url } from '@/utils/url';
 import Email from './Email.astro';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
@@ -10,33 +11,33 @@ const columns = [
   {
     title: 'Academics',
     links: [
-      { label: 'Kindergarten', href: '/programmes/kindergarten/' },
-      { label: 'Primary School', href: '/programmes/primary/' },
-      { label: 'Middle School', href: '/programmes/middle/' },
-      { label: 'High School', href: '/programmes/high/' },
-      { label: 'External Exams', href: '/external-exams/' },
-      { label: 'Teaching & Learning', href: '/teaching-learning/' },
+      { label: 'Kindergarten', href: url('/programmes/kindergarten/') },
+      { label: 'Primary School', href: url('/programmes/primary/') },
+      { label: 'Middle School', href: url('/programmes/middle/') },
+      { label: 'High School', href: url('/programmes/high/') },
+      { label: 'External Exams', href: url('/external-exams/') },
+      { label: 'Teaching & Learning', href: url('/teaching-learning/') },
     ],
   },
   {
     title: 'Our School',
     links: [
-      { label: 'About NWIS', href: '/about/' },
-      { label: 'Leadership', href: '/leadership/' },
-      { label: 'Graduate Profile', href: '/graduate-profile/' },
-      { label: 'Campus', href: '/campus/' },
-      { label: 'Accolades', href: '/accolades/' },
-      { label: 'Gallery', href: '/gallery/' },
+      { label: 'About NWIS', href: url('/about/') },
+      { label: 'Leadership', href: url('/leadership/') },
+      { label: 'Graduate Profile', href: url('/graduate-profile/') },
+      { label: 'Campus', href: url('/campus/') },
+      { label: 'Accolades', href: url('/accolades/') },
+      { label: 'Gallery', href: url('/gallery/') },
     ],
   },
   {
     title: 'Families',
     links: [
-      { label: 'Admissions', href: '/admissions/' },
-      { label: 'Uniform', href: '/admissions/uniform/' },
-      { label: 'Students', href: '/students/' },
-      { label: 'Parents', href: '/parents/' },
-      { label: 'Alumni', href: '/alumni/' },
+      { label: 'Admissions', href: url('/admissions/') },
+      { label: 'Uniform', href: url('/admissions/uniform/') },
+      { label: 'Students', href: url('/students/') },
+      { label: 'Parents', href: url('/parents/') },
+      { label: 'Alumni', href: url('/alumni/') },
       { label: 'Careers at NWIS', href: `mailto:${site.careersEmail}` },
     ],
   },

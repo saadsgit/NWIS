@@ -1,4 +1,5 @@
 ---
+import { url } from '@/utils/url';
 import Email from '@/components/Email.astro';
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -15,12 +16,12 @@ import heroSmall from '@/assets/photos/lab-microscope.jpg';
 import welcomePhoto from '@/assets/photos/classroom-smile.jpg';
 
 const features = [
-  { icon: 'monitor-smartphone', title: 'Smart classrooms', text: 'Every classroom has a smart board and projector, backed by computer and science labs and the NWIS EdConnect LMS.', href: '/teaching-learning/' },
-  { icon: 'shield-check', title: 'Safe, caring campus', text: 'Separate Boys, Girls and KG sections, on-site clinics, CPR-trained teachers and a strict anti-bullying policy.', href: '/campus/' },
-  { icon: 'heart-handshake', title: 'Mentoring & counselling', text: 'Mentors and a dedicated counsellor support every student academically, personally and socially.', href: '/students/' },
-  { icon: 'trophy', title: 'Houses & Student Council', text: 'Topaz, Ruby, Emerald and Sapphire houses build team spirit, while an elected council gives students a voice.', href: '/students/' },
-  { icon: 'graduation-cap', title: 'University guidance', text: 'Career counselling, university webinars and visiting counsellors help seniors plan their next step.', href: '/campus/#university' },
-  { icon: 'users', title: 'Partnership with parents', text: 'Open communication, the EdConnect portal and a Parent Council that brings real careers into school.', href: '/parents/' },
+  { icon: 'monitor-smartphone', title: 'Smart classrooms', text: 'Every classroom has a smart board and projector, backed by computer and science labs and the NWIS EdConnect LMS.', href: url('/teaching-learning/') },
+  { icon: 'shield-check', title: 'Safe, caring campus', text: 'Separate Boys, Girls and KG sections, on-site clinics, CPR-trained teachers and a strict anti-bullying policy.', href: url('/campus/') },
+  { icon: 'heart-handshake', title: 'Mentoring & counselling', text: 'Mentors and a dedicated counsellor support every student academically, personally and socially.', href: url('/students/') },
+  { icon: 'trophy', title: 'Houses & Student Council', text: 'Topaz, Ruby, Emerald and Sapphire houses build team spirit, while an elected council gives students a voice.', href: url('/students/') },
+  { icon: 'graduation-cap', title: 'University guidance', text: 'Career counselling, university webinars and visiting counsellors help seniors plan their next step.', href: url('/campus/#university') },
+  { icon: 'users', title: 'Partnership with parents', text: 'Open communication, the EdConnect portal and a Parent Council that brings real careers into school.', href: url('/parents/') },
 ];
 
 const [featured, ...rest] = news;
@@ -46,8 +47,8 @@ const latestAlbums = galleryAlbums.slice(0, 5);
           education, from their first day in Kindergarten to their final A Level exam.
         </p>
         <div class="btn-row">
-          <a href="/admissions/" class="btn btn--primary">Apply for {site.admissionsYear} <Icon name="arrow-right" /></a>
-          <a href="/programmes/" class="btn btn--outline">Explore programmes</a>
+          <a href={url('/admissions/')} class="btn btn--primary">Apply for {site.admissionsYear} <Icon name="arrow-right" /></a>
+          <a href={url('/programmes/')} class="btn btn--outline">Explore programmes</a>
         </div>
         <ul class="hero__facts">
           <li>
@@ -121,8 +122,8 @@ const latestAlbums = galleryAlbums.slice(0, 5);
           <li>Learning anytime, anywhere with the NWIS EdConnect LMS</li>
         </ul>
         <div class="btn-row">
-          <a href="/about/" class="btn btn--primary">Discover our story <Icon name="arrow-right" /></a>
-          <a href="/leadership/" class="btn btn--outline">Meet our leadership</a>
+          <a href={url('/about/')} class="btn btn--primary">Discover our story <Icon name="arrow-right" /></a>
+          <a href={url('/leadership/')} class="btn btn--outline">Meet our leadership</a>
         </div>
       </div>
     </div>
@@ -137,13 +138,13 @@ const latestAlbums = galleryAlbums.slice(0, 5);
           <h2>The right start at every stage</h2>
           <p class="lead">Each stage of the Cambridge Pathway builds on the last, so learners move confidently from Kindergarten to university.</p>
         </div>
-        <a href="/programmes/" class="link-arrow">Compare all programmes <Icon name="arrow-right" /></a>
+        <a href={url('/programmes/')} class="link-arrow">Compare all programmes <Icon name="arrow-right" /></a>
       </div>
 
       <div class="programmes">
         {
           programmes.map((p, i) => (
-            <a href={`/programmes/${p.slug}/`} class="programme" data-reveal style={`--delay: ${i * 90}ms`}>
+            <a href={url(`/programmes/${p.slug}/`)} class="programme" data-reveal style={`--delay: ${i * 90}ms`}>
               <div class="programme__media media media--zoom">
                 <Image src={p.card} alt="" widths={[400, 600]} sizes="(min-width: 1100px) 290px, (min-width: 640px) 45vw, 92vw" />
                 <span class="programme__stage">{p.stage}</span>
@@ -223,7 +224,7 @@ const latestAlbums = galleryAlbums.slice(0, 5);
           <p class="eyebrow">Latest achievements</p>
           <h2>Celebrating our students</h2>
         </div>
-        <a href="/accolades/" class="link-arrow">See all accolades <Icon name="arrow-right" /></a>
+        <a href={url('/accolades/')} class="link-arrow">See all accolades <Icon name="arrow-right" /></a>
       </div>
 
       <div class="news">
@@ -232,7 +233,7 @@ const latestAlbums = galleryAlbums.slice(0, 5);
           <span class="news__medal" aria-hidden="true"><Icon name="trophy" size={44} /></span>
           <h3>{featured.title}</h3>
           <p>{featured.detail}</p>
-          <a href="/accolades/" class="btn btn--light btn--sm" style="align-self: flex-start; margin-top: 1.5rem">
+          <a href={url('/accolades/')} class="btn btn--light btn--sm" style="align-self: flex-start; margin-top: 1.5rem">
             More achievements <Icon name="arrow-right" />
           </a>
           <Icon name="trophy" size={300} class="news__trophy" />
@@ -268,7 +269,7 @@ const latestAlbums = galleryAlbums.slice(0, 5);
           <p class="eyebrow">Gallery</p>
           <h2>Moments from this school year</h2>
         </div>
-        <a href="/gallery/" class="link-arrow">Browse all albums <Icon name="arrow-right" /></a>
+        <a href={url('/gallery/')} class="link-arrow">Browse all albums <Icon name="arrow-right" /></a>
       </div>
       <div class="mosaic">
         {

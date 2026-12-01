@@ -1,4 +1,5 @@
 ---
+import { url } from '@/utils/url';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
 import Icon from '@/components/Icon.astro';
@@ -160,8 +161,8 @@ const counsellorRoles = [
         students the opportunity to translate their passions into a career.
       </p>
       <div class="btn-row" style="justify-content: center; margin-top: 1.5rem">
-        <a href="/campus/#university" class="btn btn--primary">University visits <Icon name="arrow-right" /></a>
-        <a href="/parents/" class="btn btn--outline">Parent Council volunteers</a>
+        <a href={url('/campus/#university')} class="btn btn--primary">University visits <Icon name="arrow-right" /></a>
+        <a href={url('/parents/')} class="btn btn--outline">Parent Council volunteers</a>
       </div>
     </div>
   </section>

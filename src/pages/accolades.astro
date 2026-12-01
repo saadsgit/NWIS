@@ -1,4 +1,5 @@
 ---
+import { url } from '@/utils/url';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
 import Icon from '@/components/Icon.astro';
@@ -16,7 +17,7 @@ const categories = ['all', ...new Set(accolades.map((a) => a.category))];
   <PageHero
     title="Accolades"
     eyebrow="About NWIS"
-    crumbs={[{ label: 'About', href: '/about/' }]}
+    crumbs={[{ label: 'About', href: url('/about/') }]}
     lead="From world-topping exam results to national cricket selections, we are proud of every achievement."
     image={hero}
     imageAlt="A student building a science project"

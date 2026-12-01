@@ -1,14 +1,15 @@
 ---
+import { url } from '@/utils/url';
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/Icon.astro';
 import emblem from '@/assets/brand/emblem.png';
 
 const links = [
-  { label: 'Admissions', href: '/admissions/' },
-  { label: 'Our programmes', href: '/programmes/' },
-  { label: 'About NWIS', href: '/about/' },
-  { label: 'Contact us', href: '/contact/' },
+  { label: 'Admissions', href: url('/admissions/') },
+  { label: 'Our programmes', href: url('/programmes/') },
+  { label: 'About NWIS', href: url('/about/') },
+  { label: 'Contact us', href: url('/contact/') },
 ];
 ---
 
@@ -20,7 +21,7 @@ const links = [
       <h1>We couldn’t find that page</h1>
       <p class="lead">The page may have moved as part of our new website. Try one of these instead:</p>
       <div class="btn-row" style="justify-content: center; margin-top: 2rem">
-        <a href="/" class="btn btn--primary"><Icon name="house-heart" /> Back to home</a>
+        <a href={url('/')} class="btn btn--primary"><Icon name="house-heart" /> Back to home</a>
         {links.map((l) => <a href={l.href} class="btn btn--outline">{l.label}</a>)}
       </div>
     </div>

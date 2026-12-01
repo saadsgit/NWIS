@@ -1,4 +1,5 @@
 ---
+import { url } from '@/utils/url';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
 import Icon from '@/components/Icon.astro';
@@ -79,7 +80,7 @@ const attributes = [
   <PageHero
     title="Graduate Profile"
     eyebrow="About NWIS"
-    crumbs={[{ label: 'About', href: '/about/' }]}
+    crumbs={[{ label: 'About', href: url('/about/') }]}
     lead="The attributes that guide K–12 students towards a strong academic foundation for life, work and study beyond high school."
     image={hero}
     imageAlt="A high school student conducting a physics experiment"
@@ -96,7 +97,7 @@ const attributes = [
             priorities.
           </p>
         </div>
-        <a href="/documents/graduate-profile.jpg" class="btn btn--outline" target="_blank" rel="noopener">
+        <a href={url('/documents/graduate-profile.jpg')} class="btn btn--outline" target="_blank" rel="noopener">
           <Icon name="download" /> Download the poster
         </a>
       </div>
