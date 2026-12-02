@@ -3,6 +3,7 @@ import { url } from '@/utils/url';
 import Email from './Email.astro';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
+import GlobeLines from './GlobeLines.astro';
 import { site } from '@/data/site';
 
 const year = new Date().getFullYear();
@@ -24,78 +25,107 @@ const columns = [
     links: [
       { label: 'About NWIS', href: url('/about/') },
       { label: 'Leadership', href: url('/leadership/') },
+      { label: 'Our Staff', href: url('/staff/') },
       { label: 'Graduate Profile', href: url('/graduate-profile/') },
       { label: 'Campus', href: url('/campus/') },
       { label: 'Accolades', href: url('/accolades/') },
-      { label: 'Gallery', href: url('/gallery/') },
     ],
   },
   {
     title: 'Families',
     links: [
       { label: 'Admissions', href: url('/admissions/') },
+      { label: 'Calendar', href: url('/calendar/') },
+      { label: 'News', href: url('/news/') },
       { label: 'Uniform', href: url('/admissions/uniform/') },
       { label: 'Students', href: url('/students/') },
       { label: 'Parents', href: url('/parents/') },
       { label: 'Alumni', href: url('/alumni/') },
-      { label: 'Careers at NWIS', href: `mailto:${site.careersEmail}` },
+      { label: 'Gallery', href: url('/gallery/') },
     ],
   },
 ];
 ---
 
-<footer class="site-footer">
-  <div class="container">
-    <div class="site-footer__grid">
-      <div class="site-footer__brand">
-        <Logo variant="light" />
-        <p>{`A British-curriculum international school in Al Khobar, educating children from Kindergarten to A Level since ${site.founded}.`}</p>
-        <ul class="site-footer__social" aria-label="Social media">
+<footer class="on-blue relative isolate overflow-hidden bg-blue-950 text-[0.9375rem]">
+  <div class="pointer-events-none absolute -top-56 -right-40 -z-10 w-[46rem] text-sky-400/25" aria-hidden="true">
+    <GlobeLines />
+  </div>
+  <div
+    class="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(60rem_30rem_at_100%_0%,rgb(13_25_163/0.55),transparent_65%)]"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="shell">
+    <div class="flex flex-wrap items-end justify-between gap-8 border-b border-white/10 pt-16 pb-12 sm:pt-20">
+      <p class="h2 max-w-[16ch] text-white">For a <em class="accent">brighter future</em>, since {site.founded}.</p>
+      <div class="flex flex-wrap gap-3">
+        <a href={url('/admissions/')} class="btn btn-white">Start your application <Icon name="arrow-right" /></a>
+        <a href={url('/contact/#visit')} class="btn btn-ghost">Book a visit</a>
+      </div>
+    </div>
+
+    <div class="grid gap-x-8 gap-y-12 py-14 lg:grid-cols-[1.4fr_3fr_1.4fr]">
+      <div class="max-w-sm">
+        <Logo variant="light" size="lg" />
+        <p class="mt-6 leading-relaxed text-white/70">
+          {`A British-curriculum international school in Al Khobar, educating children from Kindergarten to A Level since ${site.founded}.`}
+        </p>
+        <ul class="mt-6 flex gap-2.5" aria-label="Social media">
           <li>
-            <a href={site.social.facebook} target="_blank" rel="noopener" aria-label="Facebook">
+            <a href={site.social.facebook} target="_blank" rel="noopener" aria-label="NWIS on Facebook" class="social">
               <Icon name="facebook" size={18} />
             </a>
           </li>
           <li>
-            <a href={site.social.instagram} target="_blank" rel="noopener" aria-label="Instagram">
+            <a href={site.social.instagram} target="_blank" rel="noopener" aria-label="NWIS on Instagram" class="social">
               <Icon name="instagram" size={18} />
             </a>
           </li>
         </ul>
       </div>
 
-      {
-        columns.map((col) => (
-          <div class="site-footer__col">
-            <h2>{col.title}</h2>
-            <ul>
-              {col.links.map((l) => (
-                <li>
-                  <a href={l.href}>{l.label}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
+      <nav id="footer-nav" aria-label="Footer" class="grid scroll-mt-28 grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3">
+        {
+          columns.map((col) => (
+            <div>
+              <h2 class="mb-5 font-sans text-xs font-bold tracking-[0.14em] text-sky-200 uppercase">{col.title}</h2>
+              <ul class="grid gap-2.5">
+                {col.links.map((l) => (
+                  <li>
+                    <a href={l.href} class="link text-white/75 no-underline hover:text-white">
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </nav>
 
-      <div class="site-footer__col site-footer__contact">
-        <h2>Visit us</h2>
-        <address>
-          <a href={site.address.mapsLink} target="_blank" rel="noopener">
-            <Icon name="map-pin" size={18} />
-            <span>{site.address.lines.map((l) => <span class="line">{l}</span>)}</span>
+      <div>
+        <h2 class="mb-5 font-sans text-xs font-bold tracking-[0.14em] text-sky-200 uppercase">Visit us</h2>
+        <address class="grid gap-4 not-italic">
+          <a href={site.address.mapsLink} target="_blank" rel="noopener" class="flex items-start gap-3 text-white/75 no-underline hover:text-white">
+            <Icon name="map-pin" size={18} class="mt-1 flex-none text-sky-300" />
+            <span>{site.address.lines.map((l) => <span class="block">{l}</span>)}</span>
           </a>
-          <a href={site.phoneHref}><Icon name="phone" size={18} /> {site.phone}</a>
-          <a href={`mailto:${site.email}`}><Icon name="mail" size={18} /> <span><Email address={site.email} /></span></a>
+          <a href={site.phoneHref} class="flex items-center gap-3 text-white/75 no-underline hover:text-white">
+            <Icon name="phone" size={18} class="flex-none text-sky-300" />
+            {site.phone}
+          </a>
+          <a href={`mailto:${site.email}`} class="flex items-start gap-3 text-white/75 no-underline hover:text-white">
+            <Icon name="mail" size={18} class="mt-1 flex-none text-sky-300" />
+            <span class="min-w-0 break-words"><Email address={site.email} /></span>
+          </a>
         </address>
-        <a href={site.lmsUrl} class="btn btn--outline-light btn--sm" target="_blank" rel="noopener">
-          <Icon name="laptop" /> Student LMS
-        </a>
+        <a href={site.lmsUrl} class="btn btn-ghost btn-sm mt-6" target="_blank" rel="noopener"><Icon name="laptop" /> Student LMS</a>
       </div>
     </div>
 
-    <div class="site-footer__bottom">
+    <div class="flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-white/10 py-6 text-[0.8125rem] text-white/55">
       <p>© {year} New World International School. All rights reserved.</p>
       <p>Licensed by the Ministry of Education, licence no. {site.licence} · Accredited by Cognia</p>
     </div>
@@ -103,173 +133,68 @@ const columns = [
 </footer>
 
 <a href="#top" class="to-top" aria-label="Back to top" data-to-top>
-  <Icon name="arrow-up" size={20} />
+  <svg viewBox="0 0 48 48" class="absolute inset-0 -rotate-90" aria-hidden="true">
+    <circle cx="24" cy="24" r="22" fill="none" stroke="rgb(255 255 255 / 0.25)" stroke-width="2"></circle>
+    <circle cx="24" cy="24" r="22" fill="none" stroke="#ffcc00" stroke-width="2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" data-to-top-ring></circle>
+  </svg>
+  <Icon name="arrow-up" size={20} class="relative" />
 </a>
 
 <style>
-  .site-footer {
-    position: relative;
-    padding-top: clamp(3.5rem, 6vw, 5.5rem);
-    background: var(--blue-950);
-    color: rgb(255 255 255 / 0.7);
-    font-size: var(--fs-sm);
-    overflow: hidden;
-    isolation: isolate;
-  }
-
-  .site-footer::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(50rem 26rem at 100% 0%, rgb(13 25 163 / 0.55), transparent 65%);
-  }
-
-  .site-footer__grid {
-    display: grid;
-    gap: 2.5rem;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  }
-
-  @media (min-width: 1024px) {
-    .site-footer__grid {
-      grid-template-columns: 1.6fr 1fr 1fr 1fr 1.4fr;
+  @layer components {
+    .social {
+      display: grid;
+      place-items: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      border: 1px solid rgb(255 255 255 / 0.2);
+      border-radius: 50%;
+      color: var(--color-white);
+      transition:
+        background-color 0.25s,
+        border-color 0.25s,
+        transform 0.35s var(--ease-out);
     }
-  }
 
-  .site-footer__brand {
-    grid-column: 1 / -1;
-    max-width: 380px;
-    --logo-emblem: 56px;
-    --logo-wordmark: 205px;
-  }
-
-  @media (min-width: 1024px) {
-    .site-footer__brand {
-      grid-column: auto;
+    .social:hover {
+      border-color: var(--color-white);
+      background: var(--color-white);
+      color: var(--color-blue-900);
+      transform: translateY(-2px);
     }
-  }
 
-  .site-footer__brand p {
-    margin: 1.25rem 0;
-    line-height: 1.7;
-  }
+    .to-top {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 40;
+      display: grid;
+      place-items: center;
+      width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+      background: var(--color-blue-700);
+      color: var(--color-white);
+      box-shadow: var(--shadow-soft);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition:
+        opacity 0.3s,
+        transform 0.4s var(--ease-out),
+        visibility 0.3s,
+        background-color 0.2s;
+    }
 
-  .site-footer__social {
-    display: flex;
-    gap: 0.6rem;
-    list-style: none;
-  }
+    .to-top.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
 
-  .site-footer__social a {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border: 1px solid rgb(255 255 255 / 0.18);
-    border-radius: 50%;
-    color: var(--white);
-    transition: background-color 0.2s, border-color 0.2s;
-  }
-
-  .site-footer__social a:hover {
-    background: var(--blue-700);
-    border-color: var(--blue-700);
-  }
-
-  .site-footer h2 {
-    margin-bottom: 1.1rem;
-    font-family: var(--font-sans);
-    font-size: var(--fs-xs);
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--gold-400);
-  }
-
-  .site-footer__col ul {
-    display: grid;
-    gap: 0.65rem;
-    list-style: none;
-  }
-
-  .site-footer a {
-    color: rgb(255 255 255 / 0.78);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-
-  .site-footer a:hover {
-    color: var(--white);
-  }
-
-  .site-footer address {
-    display: grid;
-    gap: 0.85rem;
-    margin-bottom: 1.4rem;
-    font-style: normal;
-  }
-
-  .site-footer address a {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.6rem;
-    word-break: break-word;
-  }
-
-  .site-footer address :global(svg) {
-    flex: none;
-    margin-top: 0.2rem;
-    color: var(--blue-300);
-  }
-
-  .line {
-    display: block;
-  }
-
-  .site-footer__bottom {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.5rem 2rem;
-    margin-top: clamp(2.5rem, 5vw, 4rem);
-    padding-block: 1.5rem;
-    border-top: 1px solid rgb(255 255 255 / 0.1);
-    font-size: var(--fs-xs);
-    color: rgb(255 255 255 / 0.55);
-  }
-
-  .site-footer__bottom p {
-    margin: 0;
-  }
-
-  .to-top {
-    position: fixed;
-    right: 1.25rem;
-    bottom: 1.25rem;
-    z-index: 40;
-    display: grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: var(--blue-700);
-    color: var(--white);
-    box-shadow: var(--shadow);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(12px);
-    transition: opacity 0.3s, transform 0.3s var(--ease), visibility 0.3s, background-color 0.2s;
-  }
-
-  .to-top.is-visible {
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-  }
-
-  .to-top:hover {
-    background: var(--blue-600);
-    color: var(--white);
+    .to-top:hover {
+      background: var(--color-blue-600);
+      color: var(--color-white);
+    }
   }
 </style>

@@ -2,10 +2,12 @@
 import type { ImageMetadata } from 'astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
-import Icon from '@/components/Icon.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import GlobeLines from '@/components/GlobeLines.astro';
 import ZoomImage from '@/components/ZoomImage.astro';
 import Lightbox from '@/components/Lightbox.astro';
 import CtaBanner from '@/components/CtaBanner.astro';
+import Icon from '@/components/Icon.astro';
 import hero from '@/assets/photos/computer-lab.jpg';
 
 const campusImages = import.meta.glob<{ default: ImageMetadata }>('../assets/campus/*.jpg', { eager: true });
@@ -28,46 +30,63 @@ const facilities = [
   { icon: 'heart-handshake', title: 'Counsellor & mentoring rooms', text: 'Guidance for students academically, personally and socially.' },
   { icon: 'leaf', title: 'Healthy canteen', text: 'Nutritious snacks served throughout the day.' },
 ];
+
+const antiBullying = [
+  {
+    icon: 'shield-check',
+    title: 'What we believe',
+    text: 'We drive out fear by making bullying a topic that is okay to talk about, taking meaningful action, and modelling the behaviours that create a safe, supportive and joyful school.',
+  },
+  {
+    icon: 'users',
+    title: 'All-staff training',
+    text: 'Since 2016, every teacher and staff member has been trained to recognise bullying, report incidents and intervene using best practice, with awareness training continuing each year.',
+  },
+  {
+    icon: 'message-circle-heart',
+    title: 'Student participation',
+    text: 'We teach students what bullying is and how to handle it, opening communication and giving them the tools and confidence to help create a safe learning environment.',
+  },
+];
+
+const jump = [
+  { label: 'Facilities', href: '#facilities' },
+  { label: 'Library', href: '#library' },
+  { label: 'Anti-bullying', href: '#anti-bullying' },
+  { label: 'University visits', href: '#university' },
+];
 ---
 
 <BaseLayout title="Our Campus" description="Explore the NWIS campus in Al Khobar: separate Boys, Girls and Kindergarten sections, smart classrooms, libraries, labs, clinics and our anti-bullying commitment.">
   <PageHero
-    title="Our Campus"
+    title="Our *campus*"
     eyebrow="School life"
     lead="A custom-built school designed for safety and security, and for a stimulating learning environment."
     image={hero}
     imageAlt="Students working at laptops in the computer lab"
   >
-    <nav class="jump" aria-label="On this page">
-      <a href="#facilities">Facilities</a>
-      <a href="#library">Library</a>
-      <a href="#anti-bullying">Anti-bullying</a>
-      <a href="#university">University visits</a>
+    <nav class="flex flex-wrap gap-2" aria-label="On this page">
+      {jump.map((j) => <a href={j.href} class="btn btn-ghost btn-sm">{j.label}</a>)}
     </nav>
   </PageHero>
 
   <section class="section" id="facilities">
-    <div class="container">
-      <div class="section-head section-head--row">
-        <div>
-          <p class="eyebrow">Infrastructure</p>
-          <h2>Three sections, one connected community</h2>
-          <p class="lead">
-            The building is divided into the Boys section, Girls section and Kindergarten, each with its own entrance and
-            play areas. Ample parking, the latest security systems and fire-fighting equipment cover every area.
-          </p>
-        </div>
-      </div>
-      <ul class="facilities">
+    <div class="shell">
+      <SectionHeading
+        eyebrow="Infrastructure"
+        title="Three sections, *one connected community*"
+        lead="The building is divided into the Boys section, Girls section and Kindergarten, each with its own entrance and play areas. Ample parking, the latest security systems and fire-fighting equipment cover every area."
+      />
+      <ul class="grid gap-4 md:grid-cols-2 lg:grid-cols-3" data-stagger>
         {
-          facilities.map((f, i) => (
-            <li data-reveal style={`--delay: ${(i % 3) * 70}ms`}>
+          facilities.map((f) => (
+            <li class="group flex gap-4 rounded-2xl border border-line p-5 transition-colors duration-300 hover:border-blue-200 hover:bg-blue-50/50">
               <span class="icon-badge">
                 <Icon name={f.icon} />
               </span>
               <div>
-                <h3>{f.title}</h3>
-                <p>{f.text}</p>
+                <h3 class="text-[1.05rem]">{f.title}</h3>
+                <p class="mt-1 text-[0.9375rem] text-muted">{f.text}</p>
               </div>
             </li>
           ))
@@ -76,192 +95,76 @@ const facilities = [
     </div>
   </section>
 
-  <section class="section section--tint">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Take a look around</p>
-        <h2>Campus photo tour</h2>
-      </div>
-      <div class="photo-grid">
-        {infra.map((img, i) => <ZoomImage src={img} alt={`NWIS campus photo ${i + 1}`} caption="NWIS campus" group="campus" sizes="(min-width: 1100px) 300px, 45vw" />)}
+  <section class="section bg-blue-50">
+    <div class="shell">
+      <SectionHeading eyebrow="Take a look around" title="Campus *photo tour*" lead="Select any photo to see it larger." />
+      <div class="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4" data-stagger>
+        {infra.map((img, i) => <ZoomImage src={img} alt={`NWIS campus photo ${i + 1}`} caption="NWIS campus" group="campus" class="aspect-[3/2]" sizes="(min-width: 1024px) 19rem, (min-width: 768px) 30vw, 46vw" />)}
       </div>
     </div>
   </section>
 
   <section class="section" id="library">
-    <div class="container split">
-      <div data-reveal>
-        <p class="eyebrow">Library</p>
-        <h2>A love of reading, from all corners of the world</h2>
-        <p class="lead">
-          We maintain three libraries of story books and knowledge books that develop children’s reading and analytical
-          abilities.
-        </p>
-        <p class="text-muted">
-          Children read individually and as a team, and borrow books every week. Books are selected with their ages and
-          abilities in mind, because we believe children should meet writing styles and stories from every corner of the
-          world.
+    <div class="shell grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+      <div>
+        <SectionHeading
+          eyebrow="Library"
+          title="A love of reading, from *all corners of the world*"
+          lead="We maintain three libraries of story books and knowledge books that develop children’s reading and analytical abilities."
+          class="mb-6!"
+        />
+        <p class="text-muted" data-reveal>
+          Children read individually and as a team, and borrow books every week. Books are selected with their ages and abilities in mind, because we believe children should meet writing styles and stories from every corner of the world.
         </p>
       </div>
-      <div class="library-grid" data-reveal>
-        {library.map((img, i) => <ZoomImage src={img} alt={`NWIS library ${i + 1}`} caption="NWIS library" group="library" sizes="(min-width: 900px) 23vw, 45vw" />)}
+      <div class="grid grid-cols-2 gap-3" data-stagger>
+        {library.map((img, i) => <ZoomImage src={img} alt={`NWIS library ${i + 1}`} caption="NWIS library" group="library" class="aspect-[3/2]" sizes="(min-width: 1024px) 22vw, 46vw" />)}
       </div>
     </div>
   </section>
 
-  <section class="section section--navy" id="anti-bullying">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Anti-bullying policy</p>
-        <h2>Bringing learning to life, safely</h2>
-        <p class="lead">
-          Our vision is to bring learning to life for everyone, which needs a safe and supportive environment for students,
-          parents, staff and teachers alike. At NWIS, harassment and bullying are unacceptable.
-        </p>
-      </div>
-      <div class="grid grid-3">
-        <div class="dark-card">
-          <Icon name="shield-check" size={28} />
-          <h3>What we believe</h3>
-          <p>
-            We drive out fear by making bullying a topic that is okay to talk about, taking meaningful action, and modelling
-            the behaviours that create a safe, supportive and joyful school.
-          </p>
-        </div>
-        <div class="dark-card">
-          <Icon name="users" size={28} />
-          <h3>All-staff training</h3>
-          <p>
-            Since 2016, every teacher and staff member has been trained to recognise bullying, report incidents and
-            intervene using best practice, with awareness training continuing each year.
-          </p>
-        </div>
-        <div class="dark-card">
-          <Icon name="message-circle-heart" size={28} />
-          <h3>Student participation</h3>
-          <p>
-            We teach students what bullying is and how to handle it, opening communication and giving them the tools and
-            confidence to help create a safe learning environment.
-          </p>
-        </div>
+  <section class="section on-blue relative isolate overflow-hidden bg-blue-900" id="anti-bullying">
+    <div class="pointer-events-none absolute -bottom-48 -left-40 -z-10 w-[44rem] text-sky-400/20" aria-hidden="true" data-parallax="10"><GlobeLines /></div>
+    <div class="shell">
+      <SectionHeading
+        eyebrow="Anti-bullying policy"
+        title="Bringing learning to life, *safely*"
+        lead="Our vision is to bring learning to life for everyone, which needs a safe and supportive environment for students, parents, staff and teachers alike. At NWIS, harassment and bullying are unacceptable."
+      />
+      <div class="grid gap-5 md:grid-cols-3" data-stagger>
+        {
+          antiBullying.map((c) => (
+            <div class="spotlight rounded-card border border-white/12 bg-white/5 p-7" data-spotlight>
+              <Icon name={c.icon} size={28} class="mb-5 text-sky-300" />
+              <h3 class="text-xl">{c.title}</h3>
+              <p class="mt-2 text-[0.9375rem]">{c.text}</p>
+            </div>
+          ))
+        }
       </div>
     </div>
   </section>
 
   <section class="section" id="university">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">University visits</p>
-        <h2>Connecting seniors with universities</h2>
-      </div>
-      <div class="grid grid-2">
-        <div class="card">
-          <span class="icon-badge"><Icon name="monitor-smartphone" /></span>
+    <div class="shell">
+      <SectionHeading eyebrow="University visits" title="Connecting seniors *with universities*" />
+      <div class="grid gap-5 md:grid-cols-2" data-stagger>
+        <div class="card card-hover group">
+          <span class="icon-badge mb-6"><Icon name="monitor-smartphone" /></span>
           <h3>Webinars with admissions officers</h3>
           <p>
-            When a university can’t send a representative, we organise webinars where students put their questions to
-            admissions officers by video link, meeting a wide range of universities from school.
+            When a university can’t send a representative, we organise webinars where students put their questions to admissions officers by video link, meeting a wide range of universities from school.
           </p>
         </div>
-        <div class="card">
-          <span class="icon-badge"><Icon name="compass" /></span>
+        <div class="card card-hover group">
+          <span class="icon-badge mb-6"><Icon name="compass" /></span>
           <h3>Visiting career counsellors</h3>
-          <p>
-            Career counsellors run sessions for senior high school students, helping them realise their potential and
-            understand the options available to them.
-          </p>
+          <p>Career counsellors run sessions for senior high school students, helping them realise their potential and understand the options available to them.</p>
         </div>
       </div>
     </div>
   </section>
 
   <Lightbox />
-  <CtaBanner title="See our campus in person" />
+  <CtaBanner title="See our campus *in person*" />
 </BaseLayout>
-
-<style>
-  .jump {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 2rem;
-  }
-
-  .jump a {
-    padding: 0.5rem 1rem;
-    border: 1px solid rgb(255 255 255 / 0.3);
-    border-radius: 999px;
-    color: var(--white);
-    font-size: var(--fs-sm);
-    font-weight: 600;
-    text-decoration: none;
-    backdrop-filter: blur(6px);
-    transition: background-color 0.2s;
-  }
-
-  .jump a:hover {
-    background: rgb(255 255 255 / 0.15);
-    color: var(--white);
-  }
-
-  .facilities {
-    display: grid;
-    gap: 1rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-    list-style: none;
-  }
-
-  .facilities li {
-    display: flex;
-    gap: 1rem;
-    padding: 1.25rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-  }
-
-  .facilities .icon-badge {
-    margin: 0;
-  }
-
-  .facilities h3 {
-    margin: 0 0 0.2rem;
-    font-size: 1.02rem;
-  }
-
-  .facilities p {
-    margin: 0;
-    font-size: var(--fs-sm);
-    color: var(--muted);
-  }
-
-  .library-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.75rem;
-  }
-
-  .library-grid :global(.zoom) {
-    aspect-ratio: 3 / 2;
-  }
-
-  .dark-card {
-    padding: 1.75rem;
-    border: 1px solid rgb(255 255 255 / 0.12);
-    border-radius: var(--radius-lg);
-    background: rgb(255 255 255 / 0.05);
-  }
-
-  .dark-card :global(svg) {
-    margin-bottom: 1rem;
-    color: var(--gold-400);
-  }
-
-  .dark-card h3 {
-    font-size: 1.15rem;
-  }
-
-  .dark-card p {
-    margin: 0;
-    font-size: var(--fs-sm);
-  }
-</style>

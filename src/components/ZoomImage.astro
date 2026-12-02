@@ -9,58 +9,28 @@ interface Props {
   caption?: string;
   sizes?: string;
   class?: string;
+  /** 'contain' keeps the whole image visible (e.g. uniform cut-outs). */
+  fit?: 'cover' | 'contain';
 }
 
-const { src, alt, group, caption = alt, sizes = '(min-width: 900px) 33vw, 92vw', class: className } = Astro.props;
+const { src, alt, group, caption = alt, sizes = '(min-width: 900px) 33vw, 92vw', class: className, fit = 'cover' } = Astro.props;
 const full = await getImage({ src, width: Math.min(src.width, 1400), format: 'webp' });
 ---
 
-<a href={full.src} data-lightbox={group} data-caption={caption} class:list={['zoom', className]}>
-  <Image src={src} alt={alt} widths={[360, 560].filter((w) => w <= src.width)} {sizes} />
-  <span class="zoom__hint" aria-hidden="true">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg>
+<a href={full.src} data-lightbox={group} data-caption={caption} class:list={['group relative block overflow-hidden rounded-2xl bg-blue-50', className]}>
+  <Image
+    src={src}
+    alt={alt}
+    widths={[360, 560].filter((w) => w <= src.width)}
+    {sizes}
+    class:list={['zoom-img size-full', fit === 'contain' ? 'object-contain' : 'object-cover']}
+  />
+  <span
+    class="absolute top-3 right-3 grid size-9 scale-90 place-items-center rounded-full bg-white/95 text-blue-800 opacity-0 shadow-soft-sm transition duration-300 ease-out group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100"
+    aria-hidden="true"
+  >
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+      ><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg
+    >
   </span>
 </a>
-
-<style>
-  .zoom {
-    position: relative;
-    display: block;
-    overflow: hidden;
-    border-radius: var(--radius);
-    background: var(--blue-50);
-  }
-
-  .zoom img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.7s var(--ease);
-  }
-
-  .zoom:hover img {
-    transform: scale(1.05);
-  }
-
-  .zoom__hint {
-    position: absolute;
-    right: 0.75rem;
-    top: 0.75rem;
-    display: grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: rgb(255 255 255 / 0.92);
-    color: var(--blue-800);
-    opacity: 0;
-    transform: scale(0.85);
-    transition: opacity 0.25s, transform 0.25s var(--ease);
-  }
-
-  .zoom:hover .zoom__hint,
-  .zoom:focus-visible .zoom__hint {
-    opacity: 1;
-    transform: none;
-  }
-</style>

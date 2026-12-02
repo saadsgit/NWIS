@@ -2,46 +2,46 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
-import Icon from '@/components/Icon.astro';
-import CtaBanner from '@/components/CtaBanner.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
 import Testimonials from '@/components/Testimonials.astro';
+import CtaBanner from '@/components/CtaBanner.astro';
+import Icon from '@/components/Icon.astro';
 import { alumniStories, alumniLists } from '@/data/alumni';
 import hero from '@/assets/photos/chemistry-lab.jpg';
 ---
 
 <BaseLayout title="Our Alumni" description="Stories from New World International School graduates and our yearly alumni lists.">
   <PageHero
-    title="Our Alumni"
+    title="Our *alumni*"
     eyebrow="School life"
     lead="Welcome to the New World School Alumni Network. NWITIANS always shine bright."
     image={hero}
     imageAlt="A student working in the chemistry lab"
+    imagePosition="35% center"
   />
 
   <section class="section">
-    <div class="container">
-      <div class="section-head section-head--row">
-        <div>
-          <p class="eyebrow">Alumni stories</p>
-          <h2>Where NWIS took them</h2>
-        </div>
-        <a href="#lists" class="link-arrow">Graduate lists by year <Icon name="arrow-down" /></a>
-      </div>
+    <div class="shell">
+      <SectionHeading eyebrow="Alumni stories" title="Where NWIS *took them*">
+        <a slot="action" href="#lists" class="link-arrow"><span class="link">Graduate lists by year</span> <Icon name="arrow-down" /></a>
+      </SectionHeading>
 
-      <ul class="stories">
+      <ul class="grid gap-5 lg:grid-cols-2" data-stagger>
         {
-          alumniStories.map((s, i) => (
-            <li class="story" data-reveal style={`--delay: ${(i % 2) * 90}ms`}>
-              <div class="story__photo">
-                <Image src={s.photo} alt={`Portrait of ${s.name}`} widths={[160, 320].filter((w) => w <= s.photo.width)} sizes="120px" />
+          alumniStories.map((s) => (
+            <li class="lift group grid gap-6 rounded-card border border-line bg-white p-6 sm:grid-cols-[auto_1fr] sm:p-8">
+              <div class="portrait h-32 w-28">
+                <Image src={s.photo} alt={`Portrait of ${s.name}`} widths={[160, 320].filter((w) => w <= s.photo.width)} sizes="112px" class="size-full object-cover object-top" />
               </div>
               <div>
-                <Icon name="quote" size={28} class="quote-mark" />
-                <blockquote>
-                  <p>{s.quote}</p>
+                <span class="block h-8 font-serif text-[4rem] leading-[0.9] text-blue-200 transition-colors duration-500 group-hover:text-blue-700" aria-hidden="true">
+                  “
+                </span>
+                <blockquote class="mt-2 mb-4">
+                  <p class="text-ink/80">{s.quote}</p>
                 </blockquote>
-                <strong>{s.name}</strong>
-                {s.note && <span>{s.note}</span>}
+                <strong class="block text-blue-900">{s.name}</strong>
+                {s.note && <span class="text-[0.8125rem] font-semibold text-muted">{s.note}</span>}
               </div>
             </li>
           ))
@@ -50,24 +50,24 @@ import hero from '@/assets/photos/chemistry-lab.jpg';
     </div>
   </section>
 
-  <section class="section section--tint" id="lists">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Graduate lists</p>
-        <h2>Alumni by graduating year</h2>
-        <p class="lead">Each year’s list shows our graduates with the courses and universities they went on to, from Canada and the UK to Malaysia and Australia.</p>
-      </div>
-      <ul class="years">
+  <section class="section bg-blue-50" id="lists">
+    <div class="shell">
+      <SectionHeading
+        eyebrow="Graduate lists"
+        title="Alumni by *graduating year*"
+        lead="Each year’s list shows our graduates with the courses and universities they went on to, from Canada and the UK to Malaysia and Australia."
+      />
+      <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
         {
           alumniLists.map((y) => (
             <li>
-              <a href={y.href} target="_blank" rel="noopener">
-                <Icon name="graduation-cap" size={22} />
-                <span>
-                  <strong>Class of {y.year}</strong>
-                  <small>PDF</small>
+              <a href={y.href} target="_blank" rel="noopener" data-astro-prefetch="false" class="group lift flex items-center gap-4 rounded-2xl border border-line bg-white p-5 no-underline">
+                <Icon name="graduation-cap" size={24} class="text-blue-700" />
+                <span class="flex-1">
+                  <strong class="block whitespace-nowrap text-blue-900">Class of {y.year}</strong>
+                  <small class="text-[0.8125rem] font-semibold text-muted">PDF</small>
                 </span>
-                <Icon name="download" size={18} />
+                <Icon name="download" size={18} class="text-blue-700 transition-transform duration-300 group-hover:translate-y-0.5" />
               </a>
             </li>
           ))
@@ -77,105 +77,5 @@ import hero from '@/assets/photos/chemistry-lab.jpg';
   </section>
 
   <Testimonials />
-  <CtaBanner title="Start your child’s NWIS story" />
+  <CtaBanner title="Start your child’s *NWIS story*" />
 </BaseLayout>
-
-<style>
-  .stories {
-    display: grid;
-    gap: 1.25rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
-    list-style: none;
-  }
-
-  .story {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 1.5rem;
-    padding: clamp(1.5rem, 3vw, 2rem);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    background: var(--white);
-  }
-
-  @media (max-width: 520px) {
-    .story {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .story__photo {
-    width: 104px;
-    height: 120px;
-    overflow: hidden;
-    border-radius: 999px 999px var(--radius) var(--radius);
-    background: var(--blue-50);
-  }
-
-  .story__photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top;
-  }
-
-  .story blockquote {
-    margin: 0.5rem 0 1rem;
-  }
-
-  .story blockquote p {
-    margin: 0;
-    color: var(--ink-soft);
-  }
-
-  .story strong {
-    display: block;
-    color: var(--blue-900);
-  }
-
-  .story span {
-    font-size: var(--fs-xs);
-    font-weight: 600;
-    color: var(--muted);
-  }
-
-  .years {
-    display: grid;
-    gap: 0.75rem;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
-    list-style: none;
-  }
-
-  .years a {
-    display: flex;
-    align-items: center;
-    gap: 0.9rem;
-    padding: 1.1rem 1.25rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--white);
-    color: var(--blue-700);
-    text-decoration: none;
-    transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
-  }
-
-  .years a:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow);
-  }
-
-  .years span {
-    flex: 1;
-  }
-
-  .years strong {
-    display: block;
-    color: var(--blue-900);
-    white-space: nowrap;
-  }
-
-  .years small {
-    color: var(--muted);
-    font-weight: 600;
-  }
-</style>

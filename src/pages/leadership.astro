@@ -3,8 +3,9 @@ import { url } from '@/utils/url';
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
-import Icon from '@/components/Icon.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
 import CtaBanner from '@/components/CtaBanner.astro';
+import Icon from '@/components/Icon.astro';
 import { leaders, messages } from '@/data/leadership';
 import hero from '@/assets/photos/reading-together.jpg';
 
@@ -19,44 +20,42 @@ const leaderById = Object.fromEntries(leaders.map((l) => [l.id, l]));
     lead="An experienced team committed to an excellent education for every child, in a caring and supportive environment."
     image={hero}
     imageAlt="An older student reading with a younger pupil"
+    imagePosition="62% center"
   />
 
   <section class="section">
-    <div class="container">
-      <div class="section-head section-head--center">
-        <p class="eyebrow">Our team</p>
-        <h2>The people leading NWIS</h2>
-      </div>
-      <ul class="team">
+    <div class="shell">
+      <SectionHeading align="center" eyebrow="Our team" title="The people *leading NWIS*" />
+      <ul class="grid grid-cols-2 gap-5 md:grid-cols-3 xl:grid-cols-5" data-stagger>
         {
-          leaders.map((l, i) => (
-            <li data-reveal style={`--delay: ${i * 70}ms`}>
-              <a href={`#${l.id}`} class="team__card" data-message-link={l.id}>
-                <div class="team__photo">
-                  <Image src={l.photo} alt={`Portrait of ${l.name}`} widths={[194]} sizes="194px" />
+          leaders.map((l) => (
+            <li>
+              <a href={`#${l.id}`} class="group lift flex h-full flex-col items-center rounded-card border border-line bg-white p-5 pb-6 text-center no-underline" data-message-link={l.id}>
+                <div class="portrait mb-5 aspect-[194/223] w-full max-w-[11rem]">
+                  <Image src={l.photo} alt={`Portrait of ${l.name}`} widths={[194]} sizes="11rem" class="size-full object-cover object-top" />
                 </div>
-                <strong>{l.name}</strong>
-                <span>{l.role}</span>
-                <span class="team__more">
-                  Read message <Icon name="arrow-right" size={16} />
+                <strong class="leading-snug text-blue-900">{l.name}</strong>
+                <span class="mt-1 text-[0.875rem] text-muted">{l.role}</span>
+                <span class="link-arrow mt-auto pt-4 text-[0.8125rem]">
+                  <span class="link">Read message</span> <Icon name="arrow-down" size={16} />
                 </span>
               </a>
             </li>
           ))
         }
       </ul>
+      <p class="mt-10 text-center" data-reveal>
+        <a href={url('/staff/#directory')} class="link-arrow"><span class="link">Contact details for every department</span> <Icon name="arrow-right" /></a>
+      </p>
     </div>
   </section>
 
-  <section class="section section--tint" id="messages">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Messages</p>
-        <h2>A welcome from our leadership</h2>
-      </div>
+  <section class="section bg-blue-50" id="messages">
+    <div class="shell">
+      <SectionHeading eyebrow="Messages" title="A welcome from our *leadership*" />
 
-      <div class="messages" data-tabs>
-        <div class="messages__tabs" role="tablist" aria-label="Leadership messages" aria-orientation="vertical">
+      <div class="grid items-start gap-6 lg:grid-cols-[18rem_1fr]" data-tabs>
+        <div class="flex gap-2 overflow-x-auto pb-1 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:flex-col lg:overflow-visible" role="tablist" aria-label="Leadership messages" aria-orientation="vertical" data-reveal>
           {
             messages.map((m, i) => (
               <button
@@ -67,6 +66,7 @@ const leaderById = Object.fromEntries(leaders.map((l) => [l.id, l]));
                 aria-selected={i === 0 ? 'true' : 'false'}
                 tabindex={i === 0 ? 0 : -1}
                 data-hash={m.id}
+                class="message-tab"
               >
                 {m.short}
                 <Icon name="chevron-right" size={18} />
@@ -79,22 +79,35 @@ const leaderById = Object.fromEntries(leaders.map((l) => [l.id, l]));
           messages.map((m, i) => {
             const leader = leaderById[m.id];
             return (
-              <article class="messages__panel" role="tabpanel" id={m.id} aria-labelledby={`tab-${m.id}`} hidden={i !== 0} tabindex="0">
-                <header>
-                  {leader && <Image src={leader.photo} alt="" width={96} height={110} />}
+              <article
+                class="scroll-mt-32 rounded-[1.75rem] border border-line bg-white p-6 shadow-soft-sm sm:p-10 lg:p-12"
+                role="tabpanel"
+                id={m.id}
+                aria-labelledby={`tab-${m.id}`}
+                hidden={i !== 0}
+                tabindex="0"
+              >
+                <header class="flex items-center gap-5 border-b border-line pb-6">
+                  {leader && (
+                    <div class="portrait h-24 w-20 flex-none">
+                      <Image src={leader.photo} alt="" width={160} height={184} class="size-full object-cover object-top" />
+                    </div>
+                  )}
                   <div>
-                    <h3>{m.title}</h3>
+                    <h3 class="h3">{m.title}</h3>
                     {leader && (
-                      <p>
+                      <p class="mt-1 text-[0.9375rem] text-muted">
                         {leader.name} · {leader.role}
                       </p>
                     )}
                   </div>
                 </header>
-                <Icon name="quote" size={34} class="quote-mark" />
-                <div class="prose">
+                <span class="mt-6 block h-10 font-serif text-[5rem] leading-[0.95] text-blue-200" aria-hidden="true">
+                  “
+                </span>
+                <div class="prose-nwis mt-2 max-w-[70ch]">
                   <p>
-                    <strong>{m.greeting}</strong>
+                    <strong class="text-blue-900">{m.greeting}</strong>
                   </p>
                   {m.body.map((para) => (
                     <p>{para}</p>
@@ -108,196 +121,57 @@ const leaderById = Object.fromEntries(leaders.map((l) => [l.id, l]));
     </div>
   </section>
 
-  <CtaBanner title="We’d love to welcome you to NWIS" />
+  <CtaBanner title="We’d love to welcome you to *NWIS*" />
 </BaseLayout>
 
-<script>
-  // Team cards open the matching message tab.
-  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-message-link]')) {
-    link.addEventListener('click', (e) => {
-      const tab = document.getElementById(`tab-${link.dataset.messageLink}`);
-      if (!tab) return;
-      e.preventDefault();
-      tab.click();
-      history.replaceState(null, '', `#${link.dataset.messageLink}`);
-      document.getElementById('messages')?.scrollIntoView({ behavior: 'smooth' });
-    });
-  }
-</script>
-
 <style>
-  .team {
-    display: grid;
-    gap: 1.25rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
-    list-style: none;
-  }
-
-  .team__card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    height: 100%;
-    padding: 1.5rem 1.25rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    background: var(--white);
-    color: inherit;
-    text-align: center;
-    text-decoration: none;
-    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
-  }
-
-  .team__card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow);
-    color: inherit;
-  }
-
-  .team__photo {
-    width: 140px;
-    height: 160px;
-    margin-bottom: 1.1rem;
-    overflow: hidden;
-    border-radius: 999px 999px var(--radius) var(--radius);
-    background: linear-gradient(180deg, var(--blue-50), var(--blue-100));
-  }
-
-  .team__photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top;
-  }
-
-  .team__card strong {
-    color: var(--blue-900);
-    line-height: 1.3;
-  }
-
-  .team__card > span {
-    margin-top: 0.25rem;
-    font-size: var(--fs-sm);
-    color: var(--muted);
-  }
-
-  .team__card .team__more {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    margin-top: auto;
-    padding-top: 1rem;
-    font-size: var(--fs-xs);
-    font-weight: 700;
-    color: var(--blue-700);
-  }
-
-  .messages {
-    display: grid;
-    gap: 1.5rem;
-  }
-
-  @media (min-width: 960px) {
-    .messages {
-      grid-template-columns: 300px 1fr;
-      align-items: start;
+  @layer components {
+    .message-tab {
+      display: flex;
+      flex: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      min-height: 3rem;
+      padding: 0.85rem 1.15rem;
+      border: 1px solid var(--color-line);
+      border-radius: 0.9rem;
+      background: var(--color-white);
+      color: color-mix(in srgb, var(--color-ink) 78%, white);
+      font-size: 0.9375rem;
+      font-weight: 650;
+      text-align: left;
+      transition:
+        background-color 0.25s,
+        color 0.2s,
+        border-color 0.2s;
     }
-  }
 
-  .messages__tabs {
-    display: flex;
-    gap: 0.5rem;
-    overflow-x: auto;
-    padding-bottom: 0.25rem;
-  }
-
-  @media (min-width: 960px) {
-    .messages__tabs {
-      position: sticky;
-      top: calc(var(--header-h) + 1.5rem);
-      flex-direction: column;
-      overflow: visible;
+    .message-tab :global(svg) {
+      opacity: 0.4;
+      transition:
+        translate 0.35s var(--ease-out),
+        opacity 0.2s;
     }
-  }
 
-  .messages__tabs button {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    flex: none;
-    padding: 0.9rem 1.15rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    background: var(--white);
-    color: var(--ink-soft);
-    font-weight: 700;
-    font-size: var(--fs-sm);
-    text-align: left;
-    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
-  }
+    .message-tab:hover {
+      border-color: var(--color-blue-200);
+      color: var(--color-blue-700);
+    }
 
-  .messages__tabs button :global(svg) {
-    opacity: 0.4;
-  }
+    .message-tab:hover :global(svg) {
+      translate: 3px 0;
+      opacity: 0.8;
+    }
 
-  .messages__tabs button:hover {
-    border-color: var(--blue-200);
-    color: var(--blue-700);
-  }
+    .message-tab[aria-selected='true'] {
+      border-color: var(--color-blue-700);
+      background: var(--color-blue-700);
+      color: var(--color-white);
+    }
 
-  .messages__tabs button[aria-selected='true'] {
-    border-color: var(--blue-700);
-    background: var(--blue-700);
-    color: var(--white);
-  }
-
-  .messages__tabs button[aria-selected='true'] :global(svg) {
-    opacity: 1;
-  }
-
-  .messages__panel {
-    padding: clamp(1.5rem, 4vw, 3rem);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    background: var(--white);
-    box-shadow: var(--shadow-sm);
-  }
-
-  .messages__panel header {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
-    margin-bottom: 1.5rem;
-    padding-bottom: 1.5rem;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .messages__panel header img {
-    width: 80px;
-    height: 92px;
-    flex: none;
-    border-radius: 999px 999px 14px 14px;
-    object-fit: cover;
-    object-position: top;
-    background: var(--blue-50);
-  }
-
-  .messages__panel h3 {
-    margin: 0;
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: var(--fs-xl);
-  }
-
-  .messages__panel header p {
-    margin: 0.25rem 0 0;
-    color: var(--muted);
-    font-size: var(--fs-sm);
-  }
-
-  .messages__panel .prose {
-    max-width: 70ch;
-    margin-top: 0.75rem;
+    .message-tab[aria-selected='true'] :global(svg) {
+      opacity: 1;
+    }
   }
 </style>

@@ -5,83 +5,50 @@ import cognia from '@/assets/brand/cognia.png';
 import cambridge from '@/assets/brand/cambridge.png';
 import pearson from '@/assets/brand/pearson.png';
 import { site } from '@/data/site';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
 ---
 
-<section class="trust" aria-label="Accreditation and examination boards">
-  <div class="container trust__inner">
-    <p class="trust__label">Accredited &amp; recognised by</p>
-    <ul class="trust__logos">
-      <li><Image src={cognia} alt="Cognia accredited" height={64} width={64} /></li>
-      <li><Image src={cambridge} alt="Cambridge Assessment International Education" height={52} width={182} /></li>
-      <li><Image src={pearson} alt="Pearson Edexcel" height={56} width={131} /></li>
-      <li class="trust__moe">
+<section aria-label="Accreditation and examination boards" class:list={['border-y border-line bg-white', className]}>
+  <div class="shell flex flex-wrap items-center justify-between gap-x-10 gap-y-6 py-8">
+    <p class="text-xs font-bold tracking-[0.14em] text-muted uppercase" data-reveal="fade">Accredited &amp; recognised by</p>
+    <ul class="flex flex-wrap items-center gap-x-[clamp(1.75rem,4vw,3.5rem)] gap-y-6" data-stagger>
+      <li>
+        <Image src={cognia} alt="Cognia accredited" height={60} width={60} class="logo-mark h-[60px] w-auto" />
+      </li>
+      <li>
+        <Image src={cambridge} alt="Cambridge Assessment International Education" height={48} width={168} class="logo-mark h-12 w-auto" />
+      </li>
+      <li>
+        <Image src={pearson} alt="Pearson Edexcel" height={52} width={122} class="logo-mark h-[52px] w-auto" />
+      </li>
+      <li class="flex items-center gap-2.5 rounded-xl bg-blue-50 px-4 py-2.5 text-[0.8125rem] leading-snug text-blue-700">
         <Icon name="shield-check" size={22} />
-        <span><strong>Ministry of Education</strong> Licence no. {site.licence}</span>
+        <span class="text-ink/75"><strong class="block text-blue-900">Ministry of Education</strong> Licence no. {site.licence}</span>
       </li>
     </ul>
   </div>
 </section>
 
 <style>
-  .trust {
-    border-block: 1px solid var(--line);
-    background: var(--white);
-  }
+  @layer components {
+    .logo-mark {
+      filter: grayscale(1) contrast(1.1);
+      opacity: 0.75;
+      transition:
+        filter 0.4s,
+        opacity 0.4s,
+        transform 0.5s var(--ease-out);
+    }
 
-  .trust__inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.25rem 2.5rem;
-    padding-block: 1.75rem;
-  }
-
-  .trust__label {
-    margin: 0;
-    font-size: var(--fs-xs);
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .trust__logos {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem);
-    list-style: none;
-  }
-
-  .trust__logos img {
-    width: auto;
-    filter: grayscale(0.15);
-    transition: filter 0.3s;
-  }
-
-  .trust__logos img:hover {
-    filter: none;
-  }
-
-  .trust__moe {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.6rem 1rem;
-    border-radius: 12px;
-    background: var(--blue-50);
-    color: var(--blue-700);
-    font-size: var(--fs-xs);
-    line-height: 1.35;
-  }
-
-  .trust__moe span {
-    color: var(--ink-soft);
-  }
-
-  .trust__moe strong {
-    display: block;
-    color: var(--blue-900);
+    .logo-mark:hover {
+      filter: none;
+      opacity: 1;
+      transform: translateY(-2px);
+    }
   }
 </style>

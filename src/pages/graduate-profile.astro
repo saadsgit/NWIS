@@ -2,8 +2,9 @@
 import { url } from '@/utils/url';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
-import Icon from '@/components/Icon.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
 import CtaBanner from '@/components/CtaBanner.astro';
+import Icon from '@/components/Icon.astro';
 import hero from '@/assets/photos/physics-lab.jpg';
 
 const attributes = [
@@ -37,11 +38,7 @@ const attributes = [
   {
     icon: 'heart-handshake',
     title: 'Complete Wellbeing',
-    points: [
-      'Is mentally and physically well',
-      'Thinks independently and is resilient, empathetic, healthy and collaborative',
-      'Knows when and how to seek support',
-    ],
+    points: ['Is mentally and physically well', 'Thinks independently and is resilient, empathetic, healthy and collaborative', 'Knows when and how to seek support'],
   },
   {
     icon: 'medal',
@@ -62,11 +59,7 @@ const attributes = [
   {
     icon: 'brain-circuit',
     title: 'Technologically Proficient & Responsible',
-    points: [
-      'Is fluent in computation, research and information',
-      'Practises responsible digital citizenship and appropriate use of social media',
-      'Engages confidently with new technology',
-    ],
+    points: ['Is fluent in computation, research and information', 'Practises responsible digital citizenship and appropriate use of social media', 'Engages confidently with new technology'],
   },
   {
     icon: 'sparkles',
@@ -78,42 +71,39 @@ const attributes = [
 
 <BaseLayout title="Graduate Profile" description="The eight attributes that guide every NWIS student from Kindergarten to Grade 12 towards life, work and study beyond high school.">
   <PageHero
-    title="Graduate Profile"
+    title="Graduate *Profile*"
     eyebrow="About NWIS"
     crumbs={[{ label: 'About', href: url('/about/') }]}
     lead="The attributes that guide K–12 students towards a strong academic foundation for life, work and study beyond high school."
     image={hero}
     imageAlt="A high school student conducting a physics experiment"
+    imagePosition="38% center"
   />
 
   <section class="section">
-    <div class="container">
-      <div class="section-head section-head--row">
-        <div>
-          <p class="eyebrow">The NWIS graduate</p>
-          <h2>Eight qualities we nurture in every learner</h2>
-          <p class="lead">
-            The graduate profile also helps us measure how well we are achieving our vision and decide our future
-            priorities.
-          </p>
-        </div>
-        <a href={url('/documents/graduate-profile.jpg')} class="btn btn--outline" target="_blank" rel="noopener">
+    <div class="shell">
+      <SectionHeading
+        eyebrow="The NWIS graduate"
+        title="Eight qualities we nurture in *every learner*"
+        lead="The graduate profile also helps us measure how well we are achieving our vision and decide our future priorities."
+      >
+        <a slot="action" href={url('/documents/graduate-profile.jpg')} class="btn btn-outline" target="_blank" rel="noopener" data-astro-prefetch="false">
           <Icon name="download" /> Download the poster
         </a>
-      </div>
+      </SectionHeading>
 
-      <ol class="attributes">
+      <ol class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
         {
           attributes.map((a, i) => (
-            <li class="card card--hover" data-reveal style={`--delay: ${(i % 4) * 70}ms`}>
-              <div class="attributes__top">
+            <li class="card card-hover group spotlight" data-spotlight>
+              <div class="mb-6 flex items-start justify-between">
                 <span class="icon-badge">
                   <Icon name={a.icon} />
                 </span>
-                <span class="attributes__num">{String(i + 1).padStart(2, '0')}</span>
+                <span class="font-display text-4xl leading-none font-bold text-blue-100 transition-colors duration-500 group-hover:text-blue-200">{String(i + 1).padStart(2, '0')}</span>
               </div>
               <h3>{a.title}</h3>
-              <ul>
+              <ul class="mt-2 grid list-disc gap-2 pl-4 text-[0.9375rem] text-muted marker:text-blue-400">
                 {a.points.map((p) => (
                   <li>{p}</li>
                 ))}
@@ -127,38 +117,3 @@ const attributes = [
 
   <CtaBanner />
 </BaseLayout>
-
-<style>
-  .attributes {
-    display: grid;
-    gap: 1.25rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
-    list-style: none;
-  }
-
-  .attributes__top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-  }
-
-  .attributes__num {
-    font-family: var(--font-display);
-    font-size: 2rem;
-    font-weight: 600;
-    line-height: 1;
-    color: var(--blue-100);
-  }
-
-  .attributes ul {
-    display: grid;
-    gap: 0.5rem;
-    padding-left: 1.1rem;
-    font-size: var(--fs-sm);
-    color: var(--muted);
-  }
-
-  .attributes ul li::marker {
-    color: var(--gold-500);
-  }
-</style>

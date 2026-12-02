@@ -4,20 +4,17 @@ import type { GetStaticPaths } from 'astro';
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
-import Icon from '@/components/Icon.astro';
-import CtaBanner from '@/components/CtaBanner.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
 import SubjectTables from '@/components/SubjectTables.astro';
+import CtaBanner from '@/components/CtaBanner.astro';
+import Icon from '@/components/Icon.astro';
 import { programmes, type Programme } from '@/data/programmes';
 import { universityNotes } from '@/data/subjects';
 
 export const getStaticPaths = (() =>
   programmes.map((programme, i) => ({
     params: { slug: programme.slug },
-    props: {
-      programme,
-      prev: programmes[i - 1] ?? null,
-      next: programmes[i + 1] ?? null,
-    },
+    props: { programme, prev: programmes[i - 1] ?? null, next: programmes[i + 1] ?? null },
   }))) satisfies GetStaticPaths;
 
 interface Props {
@@ -27,6 +24,7 @@ interface Props {
 }
 
 const { programme: p, prev, next } = Astro.props;
+const overviewTitle = p.slug === 'kindergarten' ? 'A joyful, *nurturing* start' : p.slug === 'high' ? 'Ready for university *and beyond*' : 'Building confident, *engaged* learners';
 ---
 
 <BaseLayout title={p.title} description={`${p.title} at New World International School, Al Khobar. ${p.summary}`}>
@@ -35,123 +33,126 @@ const { programme: p, prev, next } = Astro.props;
     eyebrow={p.stage}
     crumbs={[{ label: 'Programmes', href: url('/programmes/') }]}
     lead={p.summary}
-    image={p.banner}
+    image={p.card}
     imageAlt=""
-  />
+    transitionName={`programme-${p.slug}`}
+  >
+    <div class="flex flex-wrap gap-3">
+      <a href={url('/admissions/')} class="btn btn-white btn-lg">How to apply <Icon name="arrow-right" /></a>
+      <a href={url('/contact/#visit')} class="btn btn-ghost btn-lg">Book a visit</a>
+    </div>
+  </PageHero>
 
   <section class="section">
-    <div class="container split split--wide-text">
-      <div class="prose" data-reveal>
-        <p class="eyebrow">Overview</p>
-        <h2>
-          {p.slug === 'kindergarten' ? 'A joyful, nurturing start' : p.slug === 'high' ? 'Ready for university and beyond' : 'Building confident, engaged learners'}
-        </h2>
-        <p class="lead">{p.intro[0]}</p>
-        {p.intro.slice(1).map((para) => <p>{para}</p>)}
-      </div>
-      <div class="detail-media" data-reveal style="--delay: 120ms">
-        <div class="media">
-          <Image src={p.extra} alt={p.extraAlt} widths={[560, 900, 1500].filter((w) => w <= p.extra.width)} sizes="(min-width: 900px) 40vw, 92vw" />
+    <div class="shell grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
+      <div>
+        <SectionHeading eyebrow="Overview" title={overviewTitle} class="mb-8!" />
+        <div class="prose-nwis grid gap-4" data-stagger>
+          <p class="lead">{p.intro[0]}</p>
+          {p.intro.slice(1).map((para) => <p>{para}</p>)}
         </div>
-        <div class="detail-media__card">
-          <Icon name="calendar-check" size={22} />
-          <div>
-            <strong>Admissions open</strong>
-            <a href={url('/admissions/')}>
-              How to apply <Icon name="arrow-right" size={14} />
-            </a>
-          </div>
+      </div>
+      <div class="relative">
+        <div class="orbit-alt aspect-[4/3.4] shadow-soft" data-reveal="clip">
+          <Image src={p.extra} alt={p.extraAlt} widths={[560, 900, 1500].filter((w) => w <= p.extra.width)} sizes="(min-width: 1024px) 36vw, 92vw" />
+        </div>
+        <div class="absolute -bottom-6 left-4 flex items-center gap-3 rounded-2xl bg-white p-4 pr-5 shadow-soft-lg sm:-left-6" data-reveal="scale">
+          <span class="grid size-11 place-items-center rounded-xl bg-blue-700 text-white"><Icon name="calendar-check" size={22} /></span>
+          <span>
+            <strong class="block text-[0.9375rem] text-blue-900">Admissions open</strong>
+            <a href={url('/admissions/')} class="link-arrow text-[0.8125rem]"><span class="link">How to apply</span> <Icon name="arrow-right" size={14} /></a>
+          </span>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section section--tint">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">{p.title}</p>
-        <h2>{p.highlightsTitle}</h2>
-      </div>
-      <div class="grid grid-4">
+  <section class="section bg-blue-50">
+    <div class="shell">
+      <SectionHeading eyebrow={p.title} title={p.highlightsTitle} />
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
         {
-          p.highlights.map((h, i) => (
-            <div class="card card--hover" data-reveal style={`--delay: ${i * 70}ms`}>
-              <span class="icon-badge">
+          p.highlights.map((h) => (
+            <li class="card card-hover group spotlight" data-spotlight>
+              <span class="icon-badge mb-6">
                 <Icon name={h.icon} />
               </span>
               <h3>{h.title}</h3>
               <p>{h.text}</p>
-            </div>
+            </li>
           ))
         }
-      </div>
+      </ul>
     </div>
   </section>
 
   {
     p.slug === 'high' && (
       <section class="section">
-        <div class="container split" style="align-items: start">
+        <div class="shell grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
-            <p class="eyebrow">Subject guide</p>
-            <h2>Subjects offered at NWIS</h2>
-            <p class="lead">
-              Cambridge IGCSE is taken in over 150 countries. Students typically study 5 to 8 subjects, depending on
-              the requirements of the universities they plan to apply to.
-            </p>
-            <h3 style="margin-top: 2rem">University entry notes</h3>
-            <ul class="check-list" style="margin-bottom: 1.5rem">
+            <SectionHeading
+              eyebrow="Subject guide"
+              title="Subjects offered *at NWIS*"
+              lead="Cambridge IGCSE is taken in over 150 countries. Students typically study 5 to 8 subjects, depending on the requirements of the universities they plan to apply to."
+              class="mb-8!"
+            />
+            <h3 class="h3">University entry notes</h3>
+            <ul class="check-list mt-5 mb-6 text-ink/85" data-stagger>
               {universityNotes.map((n) => (
                 <li>{n}</li>
               ))}
             </ul>
             <p class="text-muted">
-              Before choosing, research a range of universities and careers so your subjects meet their entry
-              requirements. Learn more at{' '}
+              Before choosing, research a range of universities and careers so your subjects meet their entry requirements. Learn more at{' '}
               <a href="https://www.cambridgeinternational.org/" target="_blank" rel="noopener">
                 cambridgeinternational.org
               </a>
               .
             </p>
           </div>
-          <SubjectTables id="high-subjects" />
+          <div data-reveal>
+            <SubjectTables id="high-subjects" />
+          </div>
         </div>
       </section>
     )
   }
 
-  <nav class="section section--tight" aria-label="Other programmes">
-    <div class="container pager">
+  <nav class:list={['section-sm', p.slug === 'high' && 'border-t border-line']} aria-label="Other programmes">
+    <div class="shell grid grid-cols-2 items-center gap-4 sm:grid-cols-[1fr_auto_1fr]">
       {
         prev ? (
-          <a href={url(`/programmes/${prev.slug}/`)} class="pager__link">
-            <Icon name="arrow-left" />
+          <a href={url(`/programmes/${prev.slug}/`)} class="group lift inline-flex items-center gap-3 justify-self-start rounded-2xl border border-line bg-white p-4 pr-6 no-underline">
+            <Icon name="arrow-left" class="text-blue-700 transition-transform duration-300 group-hover:-translate-x-1" />
             <span>
-              <small>Previous stage</small>
-              {prev.title}
+              <small class="block text-[0.75rem] font-semibold text-muted">Previous stage</small>
+              <strong class="text-blue-900">{prev.title}</strong>
             </span>
           </a>
         ) : (
           <span />
         )
       }
-      <a href={url('/programmes/')} class="pager__all">All programmes</a>
+      <a href={url('/programmes/')} class="link hidden text-[0.9375rem] font-semibold no-underline sm:inline">
+        All programmes
+      </a>
       {
         next ? (
-          <a href={url(`/programmes/${next.slug}/`)} class="pager__link pager__link--next">
+          <a href={url(`/programmes/${next.slug}/`)} class="group lift inline-flex items-center gap-3 justify-self-end rounded-2xl border border-line bg-white p-4 pl-6 text-right no-underline">
             <span>
-              <small>Next stage</small>
-              {next.title}
+              <small class="block text-[0.75rem] font-semibold text-muted">Next stage</small>
+              <strong class="text-blue-900">{next.title}</strong>
             </span>
-            <Icon name="arrow-right" />
+            <Icon name="arrow-right" class="text-blue-700 transition-transform duration-300 group-hover:translate-x-1" />
           </a>
         ) : (
-          <a href={url('/external-exams/')} class="pager__link pager__link--next">
+          <a href={url('/external-exams/')} class="group lift inline-flex items-center gap-3 justify-self-end rounded-2xl border border-line bg-white p-4 pl-6 text-right no-underline">
             <span>
-              <small>Next</small>
-              External Exams
+              <small class="block text-[0.75rem] font-semibold text-muted">Next</small>
+              <strong class="text-blue-900">External Exams</strong>
             </span>
-            <Icon name="arrow-right" />
+            <Icon name="arrow-right" class="text-blue-700 transition-transform duration-300 group-hover:translate-x-1" />
           </a>
         )
       }
@@ -160,103 +161,3 @@ const { programme: p, prev, next } = Astro.props;
 
   <CtaBanner />
 </BaseLayout>
-
-<style>
-  .detail-media {
-    position: relative;
-  }
-
-  .detail-media .media {
-    aspect-ratio: 4 / 3.4;
-    box-shadow: var(--shadow);
-  }
-
-  .detail-media__card {
-    position: absolute;
-    left: -1rem;
-    bottom: -1.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
-    padding: 1rem 1.25rem;
-    border-radius: var(--radius);
-    background: var(--white);
-    box-shadow: var(--shadow-lg);
-    color: var(--blue-700);
-  }
-
-  .detail-media__card strong {
-    display: block;
-    color: var(--blue-900);
-    font-size: var(--fs-sm);
-  }
-
-  .detail-media__card a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    font-size: var(--fs-xs);
-    font-weight: 700;
-    text-decoration: none;
-  }
-
-  @media (max-width: 560px) {
-    .detail-media__card {
-      left: 0.75rem;
-    }
-  }
-
-  .pager {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .pager__link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.85rem;
-    padding: 1rem 1.25rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    color: var(--blue-900);
-    font-weight: 700;
-    text-decoration: none;
-    justify-self: start;
-    transition: border-color 0.2s, background-color 0.2s;
-  }
-
-  .pager__link:hover {
-    border-color: var(--blue-200);
-    background: var(--blue-50);
-  }
-
-  .pager__link--next {
-    justify-self: end;
-    text-align: right;
-  }
-
-  .pager__link small {
-    display: block;
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--muted);
-  }
-
-  .pager__all {
-    font-size: var(--fs-sm);
-    font-weight: 700;
-    text-decoration: none;
-  }
-
-  @media (max-width: 640px) {
-    .pager {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .pager__all {
-      display: none;
-    }
-  }
-</style>

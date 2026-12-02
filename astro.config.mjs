@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import tailwindcss from '@tailwindcss/vite';
 
 // Static build: `npm run build` outputs plain HTML/CSS/JS to ./dist,
 // which can be uploaded to any web host (Apache, Nginx, S3, Netlify, etc.).
@@ -20,5 +21,13 @@ export default defineConfig({
   image: {
     // Responsive images get srcset/sizes automatically.
     layout: 'constrained',
+  },
+  // Prefetch internal links on hover so view transitions feel instant.
+  prefetch: {
+    prefetchAll: true,
+    defaultStrategy: 'hover',
+  },
+  vite: {
+    plugins: [tailwindcss()],
   },
 });

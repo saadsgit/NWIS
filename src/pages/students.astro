@@ -2,8 +2,9 @@
 import { url } from '@/utils/url';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
-import Icon from '@/components/Icon.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
 import CtaBanner from '@/components/CtaBanner.astro';
+import Icon from '@/components/Icon.astro';
 import hero from '@/assets/photos/classroom-smile.jpg';
 
 const council = [
@@ -15,6 +16,7 @@ const council = [
   'House Vice Captain (Boy and Girl)',
 ];
 
+// House colours are part of each house's identity.
 const houses = [
   { name: 'Topaz', colour: 'Yellow', hex: '#f5b800' },
   { name: 'Ruby', colour: 'Red', hex: '#d92d3a' },
@@ -34,76 +36,77 @@ const counsellorRoles = [
   'Teach classroom guidance lessons on respect, responsibility, fairness and caring',
   'Consult with teachers regularly about students’ needs',
 ];
+
+const jump = [
+  { label: 'Student Council', href: '#council' },
+  { label: 'Houses', href: '#houses' },
+  { label: 'Mentoring', href: '#mentoring' },
+  { label: 'Counselling', href: '#counselling' },
+  { label: 'Career guidance', href: '#careers' },
+];
 ---
 
 <BaseLayout title="Students" description="Student Council, the House System, mentoring, student counselling and career counselling at New World International School.">
   <PageHero
-    title="Student Life"
+    title="Student *life*"
     eyebrow="School life"
     lead="Leadership, belonging and support, so every student feels valued and ready for the future."
     image={hero}
     imageAlt="A smiling primary student at her desk"
+    imagePosition="38% center"
   >
-    <nav class="jump" aria-label="On this page">
-      <a href="#council">Student Council</a>
-      <a href="#houses">Houses</a>
-      <a href="#mentoring">Mentoring</a>
-      <a href="#counselling">Counselling</a>
-      <a href="#careers">Career guidance</a>
+    <nav class="flex flex-wrap gap-2" aria-label="On this page">
+      {jump.map((j) => <a href={j.href} class="btn btn-ghost btn-sm">{j.label}</a>)}
     </nav>
   </PageHero>
 
   <section class="section" id="council">
-    <div class="container split" style="align-items: start">
-      <div data-reveal>
-        <p class="eyebrow">Student Council</p>
-        <h2>The voice of our students</h2>
-        <p class="lead">
-          The Student Council is elected by students at the start of each academic year. Grade 11 and 12 students are
-          nominated for leadership positions in the Girls and Boys sections, and prefects are elected from Grades 8 to 12.
-        </p>
-        <p class="text-muted">
-          The council brings positive change to student life, helps maintain discipline and ensures school policies, such
-          as the Anti-Bullying Policy, run smoothly. It also encourages students to organise school activities and the
-          monthly newsletter.
+    <div class="shell grid items-start gap-12 lg:grid-cols-2 lg:gap-20">
+      <div>
+        <SectionHeading
+          eyebrow="Student Council"
+          title="The voice of *our students*"
+          lead="The Student Council is elected by students at the start of each academic year. Grade 11 and 12 students are nominated for leadership positions in the Girls and Boys sections, and prefects are elected from Grades 8 to 12."
+          class="mb-6!"
+        />
+        <p class="text-muted" data-reveal>
+          The council brings positive change to student life, helps maintain discipline and ensures school policies, such as the Anti-Bullying Policy, run smoothly. It also encourages students to organise school activities and the monthly newsletter.
         </p>
       </div>
-      <ul class="roles" data-reveal style="--delay: 100ms">
+      <ul class="grid gap-2.5" data-stagger>
         {
           council.map((r) => (
-            <li>
-              <Icon name="badge-check" size={20} />
+            <li class="flex items-center gap-3.5 rounded-2xl border border-line bg-white px-5 py-4 font-semibold text-blue-900">
+              <Icon name="badge-check" size={20} class="flex-none text-blue-700" />
               {r}
             </li>
           ))
         }
-        <li class="roles__extra">
-          <Icon name="users" size={20} />
+        <li class="flex items-center gap-3.5 rounded-2xl bg-blue-50 px-5 py-4 font-semibold text-blue-900">
+          <Icon name="users" size={20} class="flex-none text-blue-700" />
           Prefects from Grade 8 – 12
         </li>
       </ul>
     </div>
   </section>
 
-  <section class="section section--tint" id="houses">
-    <div class="container">
-      <div class="section-head section-head--center">
-        <p class="eyebrow">House System</p>
-        <h2>Four houses, one community spirit</h2>
-        <p class="lead">
-          Every student from Grade 1 to 12 belongs to a house. Teachers award house points for effort, achievement, good
-          behaviour, excellence and sportsmanship, all adding to the grand house total.
-        </p>
-      </div>
-      <ul class="houses">
+  <section class="section bg-blue-50" id="houses">
+    <div class="shell">
+      <SectionHeading
+        align="center"
+        eyebrow="House System"
+        title="Four houses, *one community spirit*"
+        lead="Every student from Grade 1 to 12 belongs to a house. Teachers award house points for effort, achievement, good behaviour, excellence and sportsmanship, all adding to the grand house total."
+      />
+      <ul class="grid grid-cols-2 gap-5 lg:grid-cols-4" data-stagger>
         {
-          houses.map((h, i) => (
-            <li style={`--house: ${h.hex}; --delay: ${i * 80}ms`} data-reveal>
-              <span class="houses__shield">
-                <Icon name="shield-check" size={34} />
+          houses.map((h) => (
+            <li class="house lift relative flex flex-col items-center overflow-hidden rounded-card border border-line bg-white px-6 py-9 text-center" style={`--house: ${h.hex}`}>
+              <span class="house-shield mb-5 grid size-20 place-items-center rounded-full">
+                <Icon name="shield-check" size={36} />
               </span>
-              <strong>{h.name}</strong>
-              <span>{h.colour}</span>
+              <strong class="font-display text-2xl font-bold text-blue-900">{h.name}</strong>
+              <span class="text-[0.9375rem] font-semibold text-muted">{h.colour}</span>
             </li>
           ))
         }
@@ -112,57 +115,56 @@ const counsellorRoles = [
   </section>
 
   <section class="section" id="mentoring">
-    <div class="container split">
-      <div data-reveal>
-        <p class="eyebrow">Mentoring</p>
-        <h2>Extra support beyond the classroom</h2>
-        <p class="lead">
-          Our systematic mentoring programme supports students through outside-the-classroom conversations, tutoring,
-          skills training and listening to their perspectives, creating a real sense of belonging.
-        </p>
-        <p class="text-muted">
-          Mentors also help pupils overcome behavioural, social or emotional problems that affect their learning. Over time,
-          the programme has brought positive change to students’ holistic development.
+    <div class="shell grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+      <div>
+        <SectionHeading
+          eyebrow="Mentoring"
+          title="Extra support *beyond the classroom*"
+          lead="Our systematic mentoring programme supports students through outside-the-classroom conversations, tutoring, skills training and listening to their perspectives, creating a real sense of belonging."
+          class="mb-6!"
+        />
+        <p class="text-muted" data-reveal>
+          Mentors also help pupils overcome behavioural, social or emotional problems that affect their learning. Over time, the programme has brought positive change to students’ holistic development.
         </p>
       </div>
-      <div class="mentor" data-reveal style="--delay: 100ms">
-        <div class="mentor__core">NWIS<br />Mentor</div>
-        <ul>
+      <div class="mentor relative mx-auto grid aspect-square w-full max-w-[30rem] place-items-center" data-reveal="scale">
+        <span class="absolute inset-[8%] rounded-full border border-dashed border-blue-200" aria-hidden="true"></span>
+        <div class="grid aspect-square w-[34%] place-items-center rounded-full bg-blue-700 text-center font-display text-[clamp(1rem,0.8rem+1vw,1.4rem)] leading-tight font-semibold text-white shadow-[0_0_0_14px_var(--color-blue-50),0_0_0_15px_var(--color-blue-100)]">
+          NWIS<br />Mentor
+        </div>
+        <ul class="absolute inset-0">
           {mentorRoles.map((r, i) => <li style={`--i: ${i}`}>{r}</li>)}
         </ul>
       </div>
     </div>
   </section>
 
-  <section class="section section--tint" id="counselling">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Student counselling</p>
-        <h2>Helping every student succeed</h2>
-        <p class="lead">
-          Our counsellors support academic achievement and personal and social development, working within each
-          student’s world rather than forcing students to fit into their values. They work closely with teachers and the
-          administration to build a full picture of each student’s strengths.
-        </p>
-      </div>
-      <ul class="check-list check-list--two card">
+  <section class="section bg-blue-50" id="counselling">
+    <div class="shell">
+      <SectionHeading
+        eyebrow="Student counselling"
+        title="Helping every student *succeed*"
+        lead="Our counsellors support academic achievement and personal and social development, working within each student’s world rather than forcing students to fit into their values. They work closely with teachers and the administration to build a full picture of each student’s strengths."
+      />
+      <ul class="check-list grid gap-x-10 rounded-card border border-line bg-white p-7 text-ink/85 shadow-soft-sm sm:p-9 md:grid-cols-2" data-stagger>
         {counsellorRoles.map((r) => <li>{r}</li>)}
       </ul>
     </div>
   </section>
 
   <section class="section" id="careers">
-    <div class="container container--narrow" style="text-align: center">
-      <span class="icon-badge" style="margin-inline: auto"><Icon name="graduation-cap" /></span>
-      <p class="eyebrow">Career counselling</p>
-      <h2>Turning passions into careers</h2>
-      <p class="lead">
-        We bridge the gap between students’ personal aptitudes and the ever-evolving job market. Career guidance gives
-        students the opportunity to translate their passions into a career.
-      </p>
-      <div class="btn-row" style="justify-content: center; margin-top: 1.5rem">
-        <a href={url('/campus/#university')} class="btn btn--primary">University visits <Icon name="arrow-right" /></a>
-        <a href={url('/parents/')} class="btn btn--outline">Parent Council volunteers</a>
+    <div class="shell shell-narrow text-center">
+      <span class="icon-badge mx-auto mb-6" data-reveal><Icon name="graduation-cap" /></span>
+      <SectionHeading
+        align="center"
+        eyebrow="Career counselling"
+        title="Turning passions *into careers*"
+        lead="We bridge the gap between students’ personal aptitudes and the ever-evolving job market. Career guidance gives students the opportunity to translate their passions into a career."
+        class="mb-8!"
+      />
+      <div class="flex flex-wrap justify-center gap-3" data-reveal>
+        <a href={url('/campus/#university')} class="btn">University visits <Icon name="arrow-right" /></a>
+        <a href={url('/parents/')} class="btn btn-outline">Parent Council volunteers</a>
       </div>
     </div>
   </section>
@@ -171,154 +173,50 @@ const counsellorRoles = [
 </BaseLayout>
 
 <style>
-  .jump {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 2rem;
-  }
+  @layer components {
+    .house::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: 6px;
+      background: var(--house);
+    }
 
-  .jump a {
-    padding: 0.5rem 1rem;
-    border: 1px solid rgb(255 255 255 / 0.3);
-    border-radius: 999px;
-    color: var(--white);
-    font-size: var(--fs-sm);
-    font-weight: 600;
-    text-decoration: none;
-    transition: background-color 0.2s;
-  }
+    .house-shield {
+      background: color-mix(in srgb, var(--house) 14%, white);
+      color: var(--house);
+      transition: rotate 0.6s var(--ease-out);
+    }
 
-  .jump a:hover {
-    background: rgb(255 255 255 / 0.15);
-    color: var(--white);
-  }
+    .house:hover .house-shield {
+      rotate: -10deg;
+    }
 
-  .roles {
-    display: grid;
-    gap: 0.6rem;
-    list-style: none;
-  }
+    .mentor li {
+      --angle: calc(var(--i) * 45deg - 90deg);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      padding: 0.5rem 0.9rem;
+      border: 1px solid var(--color-blue-100);
+      border-radius: 999px;
+      background: var(--color-white);
+      box-shadow: var(--shadow-soft-sm);
+      color: var(--color-blue-800);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transform: translate(-50%, -50%) rotate(var(--angle)) translate(min(12.5rem, 40vw)) rotate(calc(-1 * var(--angle)));
+      transition:
+        background-color 0.25s,
+        color 0.25s,
+        border-color 0.25s;
+    }
 
-  .roles li {
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
-    padding: 1rem 1.25rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    background: var(--white);
-    color: var(--blue-900);
-    font-weight: 600;
-  }
-
-  .roles li :global(svg) {
-    flex: none;
-    color: var(--blue-700);
-  }
-
-  .roles__extra {
-    background: var(--blue-50) !important;
-  }
-
-  .houses {
-    display: grid;
-    gap: 1.25rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-    list-style: none;
-  }
-
-  .houses li {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 2rem 1.5rem;
-    border-radius: var(--radius-lg);
-    background: var(--white);
-    border: 1px solid var(--line);
-    overflow: hidden;
-    text-align: center;
-  }
-
-  .houses li::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto;
-    height: 6px;
-    background: var(--house);
-  }
-
-  .houses__shield {
-    display: grid;
-    place-items: center;
-    width: 72px;
-    height: 72px;
-    margin-bottom: 1rem;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--house) 14%, white);
-    color: var(--house);
-  }
-
-  .houses strong {
-    font-family: var(--font-display);
-    font-size: 1.6rem;
-    font-weight: 600;
-    color: var(--blue-900);
-  }
-
-  .houses span {
-    color: var(--muted);
-    font-weight: 600;
-    font-size: var(--fs-sm);
-  }
-
-  .mentor {
-    position: relative;
-    display: grid;
-    place-items: center;
-    aspect-ratio: 1;
-    max-width: 460px;
-    width: 100%;
-    margin-inline: auto;
-  }
-
-  .mentor__core {
-    display: grid;
-    place-items: center;
-    width: 34%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--blue-700);
-    color: var(--white);
-    font-family: var(--font-display);
-    font-size: clamp(1rem, 0.8rem + 1vw, 1.4rem);
-    font-weight: 600;
-    line-height: 1.2;
-    text-align: center;
-    box-shadow: 0 0 0 14px var(--blue-50), 0 0 0 15px var(--blue-100);
-  }
-
-  .mentor ul {
-    position: absolute;
-    inset: 0;
-    list-style: none;
-  }
-
-  .mentor li {
-    --angle: calc(var(--i) * 45deg - 90deg);
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    padding: 0.5rem 0.9rem;
-    border-radius: 999px;
-    background: var(--white);
-    border: 1px solid var(--blue-100);
-    box-shadow: var(--shadow-sm);
-    color: var(--blue-800);
-    font-size: var(--fs-xs);
-    font-weight: 700;
-    white-space: nowrap;
-    transform: translate(-50%, -50%) rotate(var(--angle)) translate(min(185px, 40vw)) rotate(calc(-1 * var(--angle)));
+    .mentor li:hover {
+      border-color: var(--color-blue-700);
+      background: var(--color-blue-700);
+      color: var(--color-white);
+    }
   }
 </style>

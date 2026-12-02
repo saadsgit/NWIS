@@ -35,7 +35,7 @@ export const stats = [
   { value: 17, label: 'Awards', suffix: '' },
 ] as const;
 
-export type NavLink = { label: string; href: string; description?: string };
+export type NavLink = { label: string; href: string; description?: string; icon?: string };
 export type NavGroup = { label: string; href: string; children?: NavLink[] };
 
 export const nav: NavGroup[] = [
@@ -44,7 +44,8 @@ export const nav: NavGroup[] = [
     href: url('/about/'),
     children: [
       { label: 'About NWIS', href: url('/about/'), description: 'Our story, vision and mission' },
-      { label: 'Leadership', href: url('/leadership/'), description: 'Meet the team leading our school' },
+      { label: 'Leadership', href: url('/leadership/'), description: 'Messages from the team leading our school' },
+      { label: 'Our Staff', href: url('/staff/'), description: 'Leadership team and staff directory' },
       { label: 'Graduate Profile', href: url('/graduate-profile/'), description: 'The qualities every NWIS graduate develops' },
       { label: 'Accolades', href: url('/accolades/'), description: 'Awards and achievements' },
     ],
@@ -79,7 +80,15 @@ export const nav: NavGroup[] = [
       { label: 'Students', href: url('/students/'), description: 'Student council, houses and counselling' },
       { label: 'Parents', href: url('/parents/'), description: 'EdConnect LMS and Parent Council' },
       { label: 'Alumni', href: url('/alumni/'), description: 'Our graduates and their stories' },
-      { label: 'Gallery', href: url('/gallery/'), description: 'Photos from school events' },
+    ],
+  },
+  {
+    label: 'News & Events',
+    href: url('/news/'),
+    children: [
+      { label: 'News', href: url('/news/'), description: 'Results, awards and school stories', icon: 'newspaper' },
+      { label: 'Calendar', href: url('/calendar/'), description: 'Term dates, holidays and exams', icon: 'calendar-days' },
+      { label: 'Gallery', href: url('/gallery/'), description: 'Photos from school events', icon: 'images' },
     ],
   },
   { label: 'Contact', href: url('/contact/') },
